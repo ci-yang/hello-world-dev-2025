@@ -1,4 +1,4 @@
-### Slide 6：SDD - 從程式碼為王到規格為王
+### Slide 6：SDD - 從程式碼主導到規格主導
 
 **Spec-Driven Development 核心理念**
 

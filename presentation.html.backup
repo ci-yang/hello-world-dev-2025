@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>不是用 AI,而是和 AI 一起工作</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #0A2539;
+      --color-accent: #4C827C;
+      --color-neutral: #E5E0BE;
+      --color-bg: #FFFFFF;
+      --text-main: #333333;
+      --text-sub: #666666;
+      --shadow: rgba(10,37,57,.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--text-main);
+      overflow: hidden;
+      line-height: 1.6;
+    }
+
+    .presentation {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-content {
+      width: 1280px;
+      height: 720px;
+      margin: auto;
+      position: relative;
+      background: var(--color-bg);
+      overflow: hidden;
+    }
+
+    /* Title Hero Slide */
+    .title-hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 80px;
+      position: relative;
+      background: linear-gradient(135deg, var(--color-bg) 0%, #f8f8f8 100%);
+    }
+
+    .title-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 180px;
+      background: var(--color-primary);
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+    }
+
+    .title-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 60px;
+      right: 100px;
+      width: 280px;
+      height: 280px;
+      background: var(--color-neutral);
+      border-radius: 50%;
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .title-hero .brand-dots {
+      position: absolute;
+      top: 40px;
+      left: 60px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .brand-dots span {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+
+    .brand-dots span:nth-child(1) { background: var(--color-primary); }
+    .brand-dots span:nth-child(2) { background: var(--color-accent); }
+    .brand-dots span:nth-child(3) { background: var(--color-neutral); }
+
+    .title-hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 24px;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .title-hero h2 {
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--text-sub);
+      margin-bottom: 60px;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .title-hero .speaker-info {
+      font-size: 20px;
+      color: var(--text-main);
+      z-index: 1;
+      text-align: center;
+    }
+
+    .title-hero .badge {
+      display: inline-block;
+      background: var(--color-accent);
+      color: white;
+      padding: 8px 24px;
+      border-radius: 9999px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    /* Two Column Layout for Slide 2 */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 80px;
+      align-items: center;
+    }
+
+    .two-column .content-left {
+      padding-right: 20px;
+    }
+
+    .two-column h2 {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 32px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .two-column h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+
+    .two-column h3 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+
+    .two-column ul {
+      list-style: none;
+      font-size: 22px;
+      line-height: 1.8;
+    }
+
+    .two-column ul li {
+      margin-bottom: 16px;
+      padding-left: 32px;
+      position: relative;
+    }
+
+    .two-column ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .two-column ul ul {
+      margin-top: 12px;
+      font-size: 20px;
+    }
+
+    .two-column ul ul li {
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .two-column .content-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .two-column .image-container {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px var(--shadow);
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 3/4;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .two-column .image-container:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(10,37,57,.25);
+    }
+
+    .two-column .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .two-column .badge {
+      display: inline-block;
+      background: var(--color-accent);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    /* Agenda Slide */
+    .agenda-grid {
+      padding: 80px;
+    }
+
+    .agenda-grid h2 {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 48px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .agenda-grid h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+
+    .agenda-boxes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .agenda-box {
+      background: white;
+      border: 3px solid var(--color-neutral);
+      border-radius: 16px;
+      padding: 36px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agenda-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--color-accent);
+    }
+
+    .agenda-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow);
+      border-color: var(--color-accent);
+    }
+
+    .agenda-box h3 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .agenda-box p {
+      font-size: 20px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Problem Slide */
+    .problem-grid {
+      padding: 50px 80px 40px;
+    }
+
+    .problem-grid h2 {
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .problem-grid h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+
+    .problem-grid .subtitle {
+      font-size: 22px;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .problem-items {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .problem-item {
+      background: var(--color-neutral);
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 6px solid var(--color-accent);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .problem-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .problem-item h3 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+
+    .problem-item ul {
+      list-style: none;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .problem-item ul li {
+      margin-bottom: 6px;
+      padding-left: 20px;
+      position: relative;
+      color: var(--text-main);
+    }
+
+    .problem-item ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .core-problem {
+      background: var(--color-primary);
+      color: white;
+      padding: 20px 40px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    /* Table Slide */
+    .table-slide {
+      padding: 80px;
+    }
+
+    .table-slide h2 {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .table-slide h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+
+    .table-slide .subtitle {
+      font-size: 24px;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .custom-table thead {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .custom-table th {
+      padding: 20px;
+      text-align: left;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .custom-table td {
+      padding: 20px;
+      font-size: 18px;
+      border-bottom: 1px solid #e0e0e0;
+      background: white;
+    }
+
+    .custom-table tbody tr:hover {
+      background: #f8f8f8;
+    }
+
+    .custom-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Comparison Slide */
+    .comparison-slide {
+      padding: 50px 80px 40px;
+    }
+
+    .comparison-slide h2 {
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .comparison-slide h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: var(--color-accent);
+      border-radius: 3px;
+    }
+
+    .comparison-slide .subtitle {
+      font-size: 22px;
+      color: var(--text-sub);
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .comparison-container {
+      display: grid;
+      grid-template-columns: 2fr auto 2fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .comparison-side {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .comparison-side:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(10,37,57,.2);
+    }
+
+    .comparison-side h3 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .comparison-side ul {
+      list-style: none;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .comparison-side ul li {
+      margin-bottom: 14px;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .comparison-side ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .comparison-arrow {
+      font-size: 56px;
+      color: var(--color-accent);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .insight-box {
+      background: var(--color-neutral);
+      border-radius: 12px;
+      padding: 22px 28px;
+      border-left: 6px solid var(--color-primary);
+    }
+
+    .insight-box h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .insight-box ul {
+      list-style: none;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .insight-box ul li {
+      margin-bottom: 10px;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .insight-box ul li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+      font-weight: 700;
+      font-size: 22px;
+    }
+
+    /* Progress Indicators */
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      background: var(--color-accent);
+      transition: width 0.3s ease;
+      z-index: 1000;
+    }
+
+    .slide-number {
+      position: fixed;
+      bottom: 24px;
+      right: 40px;
+      font-size: 18px;
+      color: var(--text-sub);
+      z-index: 1000;
+      background: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .nav-dots {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 1000;
+    }
+
+    .nav-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--color-accent);
+      transform: scale(1.3);
+    }
+
+    .nav-dot:hover {
+      background: var(--color-primary);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1400px) {
+      .slide-content {
+        transform: scale(0.9);
+      }
+    }
+
+    @media (max-width: 1280px) {
+      .slide-content {
+        transform: scale(0.8);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .slide-content {
+        transform: scale(0.7);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+
+    <!-- Slide 1: Title -->
+    <div class="slide active" data-slide="1">
+      <div class="slide-content title-hero">
+        <div class="brand-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h1>不是用 AI，而是和 AI 一起工作</h1>
+        <h2>一場來自開發現場的 AI 流程導入</h2>
+        <div class="speaker-info">
+          楊騏 (Jason Yang)<br>
+          ViewSonic Sr Full Stack Engineer
+        </div>
+        <span class="badge">IT 鐵人賽系列</span>
+      </div>
+    </div>
+
+    <!-- Slide 2: Self Introduction (Content LEFT, Photo RIGHT) -->
+    <div class="slide" data-slide="2">
+      <div class="slide-content two-column">
+        <div class="content-left">
+          <h2>自我介紹</h2>
+          <h3>楊騏 (Jason Yang)</h3>
+          <ul>
+            <li>ViewSonic Sr Full Stack Engineer</li>
+            <li>鐵人賽作品：
+              <ul>
+                <li><strong>從 0 到 1：30 篇文章帶你玩轉 Electron 與 React</strong></li>
+                <li><strong>AI-Driven Development - 個人開發者的敏捷實踐</strong></li>
+              </ul>
+            </li>
+            <li>JSDC 2025 準講者
+              <span class="badge">TBD</span>
+            </li>
+          </ul>
+        </div>
+        <div class="content-right">
+          <div class="image-container">
+            <img src="assets/Jason.jpg" alt="Jason Yang">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Agenda -->
+    <div class="slide" data-slide="3">
+      <div class="slide-content agenda-grid">
+        <h2>今天的議程</h2>
+        <div class="agenda-boxes">
+          <div class="agenda-box">
+            <h3>一個問題</h3>
+            <p>傳統 Scrum 在 AI 時代還夠用嗎？</p>
+          </div>
+          <div class="agenda-box">
+            <h3>三個關鍵概念</h3>
+            <p>Spec-Driven Development（規格驅動）<br>
+            AI-DLC（AWS 的 AI 開發生命週期）<br>
+            Sprint（敏捷迭代週期）</p>
+          </div>
+          <div class="agenda-box">
+            <h3>一個實踐</h3>
+            <p>如何融合三者，用 AI 建立完整開發團隊</p>
+          </div>
+          <div class="agenda-box">
+            <h3>一個案例</h3>
+            <p>ToDo List Desktop App 從需求到交付</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Solo Developer's Dilemma -->
+    <div class="slide" data-slide="4">
+      <div class="slide-content two-column">
+        <div class="content-left">
+          <h2 style="border-left: 6px solid var(--color-primary); padding-left: 20px;">個人開發者的困境<br>效率與焦慮的拉扯</h2>
+          <ul style="margin-top: 40px;">
+            <li>一人兼任產品、設計、前後端與維運。</li>
+            <li>工具再強，也難以跨越認知負荷的極限。</li>
+            <li>「每天都在寫程式，但系統從未成長。」</li>
+          </ul>
+          <div style="background: var(--color-neutral); padding: 20px; border-radius: 12px; margin-top: 40px; border-left: 6px solid var(--color-primary);">
+            <p style="color: var(--color-primary); font-size: 22px; font-weight: 700;">
+              「AI 工具幫你加速，卻沒幫你減壓。」
+            </p>
+          </div>
+        </div>
+        <div class="content-right">
+          <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <div style="width: 400px; height: 400px; background: linear-gradient(135deg, var(--color-neutral) 0%, #d5cfaf 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 12px 40px var(--shadow);">
+              <div style="position: absolute; top: 10%; left: 10%; width: 60px; height: 60px; background: white; border-radius: 12px; box-shadow: 0 4px 12px var(--shadow); display: flex; align-items: center; justify-content: center; font-size: 28px;">💻</div>
+              <div style="position: absolute; top: 15%; right: 15%; width: 60px; height: 60px; background: white; border-radius: 12px; box-shadow: 0 4px 12px var(--shadow); display: flex; align-items: center; justify-content: center; font-size: 28px;">🎨</div>
+              <div style="position: absolute; bottom: 15%; left: 15%; width: 60px; height: 60px; background: white; border-radius: 12px; box-shadow: 0 4px 12px var(--shadow); display: flex; align-items: center; justify-content: center; font-size: 28px;">⚙️</div>
+              <div style="position: absolute; bottom: 10%; right: 10%; width: 60px; height: 60px; background: white; border-radius: 12px; box-shadow: 0 4px 12px var(--shadow); display: flex; align-items: center; justify-content: center; font-size: 28px;">📊</div>
+              <div style="width: 120px; height: 120px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; color: white;">👤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Small Team's Dilemma -->
+    <div class="slide" data-slide="5">
+      <div class="slide-content two-column">
+        <div class="content-left">
+          <h2 style="border-bottom: 4px solid var(--color-neutral); padding-bottom: 16px;">小團隊的困境<br>溝通與速度的拔河</h2>
+          <ul style="margin-top: 40px;">
+            <li>需求每天變，但文件追不上。</li>
+            <li>功能互相依賴，誰動都怕壞。</li>
+            <li>時間永遠不夠，永遠在「救火」。</li>
+          </ul>
+          <div style="background: var(--color-neutral); padding: 20px; border-radius: 12px; margin-top: 40px; border-left: 6px solid var(--color-accent);">
+            <p style="color: var(--color-accent); font-size: 22px; font-weight: 700;">
+              「Scrum 幫你開會，卻沒幫你成長。」
+            </p>
+          </div>
+        </div>
+        <div class="content-right">
+          <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <div style="position: relative; width: 450px; height: 450px;">
+              <!-- Three people icons -->
+              <div style="position: absolute; top: 30%; left: 10%; width: 80px; height: 80px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 8px 24px var(--shadow);">👤</div>
+              <div style="position: absolute; top: 30%; right: 10%; width: 80px; height: 80px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 8px 24px var(--shadow);">👤</div>
+              <div style="position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); width: 80px; height: 80px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 8px 24px var(--shadow);">👤</div>
+
+              <!-- Connection lines (SVG) -->
+              <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                <line x1="30%" y1="35%" x2="70%" y2="35%" stroke="var(--color-accent)" stroke-width="3" opacity="0.6"/>
+                <line x1="30%" y1="40%" x2="50%" y2="75%" stroke="var(--color-accent)" stroke-width="3" opacity="0.6"/>
+                <line x1="70%" y1="40%" x2="50%" y2="75%" stroke="var(--color-accent)" stroke-width="3" opacity="0.6"/>
+                <line x1="35%" y1="45%" x2="65%" y2="45%" stroke="var(--color-accent)" stroke-width="3" opacity="0.4" stroke-dasharray="5,5"/>
+                <line x1="25%" y1="50%" x2="55%" y2="70%" stroke="var(--color-accent)" stroke-width="3" opacity="0.4" stroke-dasharray="5,5"/>
+                <line x1="75%" y1="50%" x2="55%" y2="70%" stroke="var(--color-accent)" stroke-width="3" opacity="0.4" stroke-dasharray="5,5"/>
+              </svg>
+
+              <!-- Documents and sticky notes -->
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 140px; height: 100px; background: white; border-radius: 8px; box-shadow: 0 4px 12px var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                <div style="width: 80%; height: 8px; background: var(--color-neutral); border-radius: 2px;"></div>
+                <div style="width: 80%; height: 8px; background: var(--color-neutral); border-radius: 2px;"></div>
+                <div style="width: 60%; height: 8px; background: var(--color-neutral); border-radius: 2px;"></div>
+                <div style="position: absolute; top: -15px; right: -15px; width: 40px; height: 40px; background: #FFE66D; transform: rotate(15deg); border-radius: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 20px;">📝</div>
+                <div style="position: absolute; bottom: -10px; left: -20px; width: 40px; height: 40px; background: #FF6B6B; transform: rotate(-12deg); border-radius: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 20px;">⚠️</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Scrum Problems -->
+    <div class="slide" data-slide="6">
+      <div class="slide-content problem-grid">
+        <h2>傳統 Scrum 的困境</h2>
+        <p class="subtitle">你的 Sprint 是這樣嗎？</p>
+        <div class="problem-items">
+          <div class="problem-item">
+            <h3>📋 Sprint Planning</h3>
+            <ul>
+              <li>討論 3 小時，需求還是模糊</li>
+              <li>User Story 寫得太簡略</li>
+              <li>AC 不明確，各自解讀</li>
+            </ul>
+          </div>
+          <div class="problem-item">
+            <h3>👥 Daily Standup</h3>
+            <ul>
+              <li>機械式報告：「昨天我做了...今天我要做...」</li>
+              <li>沒有實質協作</li>
+            </ul>
+          </div>
+          <div class="problem-item">
+            <h3>🔍 Code Review</h3>
+            <ul>
+              <li>等 2-3 天才有人 Review</li>
+              <li>發現一堆問題，重新來過</li>
+              <li>審查標準不一致</li>
+            </ul>
+          </div>
+          <div class="problem-item">
+            <h3>🔄 Retrospective</h3>
+            <ul>
+              <li>每次都說要改進文檔</li>
+              <li>每次都說要提升測試覆蓋率</li>
+              <li>但從來沒有真正改變</li>
+            </ul>
+          </div>
+        </div>
+        <div class="core-problem">
+          💡 核心問題：流程正確，但「人工處理」效率太低
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Code-Driven Dilemma -->
+    <div class="slide" data-slide="7">
+      <div class="slide-content two-column">
+        <div class="content-left">
+          <h2 style="border-top: 4px solid var(--color-neutral); padding-top: 20px;">程式碼主導的困境</h2>
+
+          <div style="margin-top: 40px;">
+            <h3 style="font-size: 24px; color: var(--color-primary); margin-bottom: 20px;">現象</h3>
+            <ul style="font-size: 20px; line-height: 1.7;">
+              <li><strong>🧱 程式碼主導一切：</strong><br>
+                <span style="color: var(--text-sub); font-size: 18px;">規格僅淪為參考資料，開發完成後便被遺忘。</span>
+              </li>
+              <li><strong>⚠️ 文件與程式脫節：</strong><br>
+                <span style="color: var(--text-sub); font-size: 18px;">導致長期的文件不一致與知識流失，維護成本不斷上升。</span>
+              </li>
+              <li><strong>🌀 技術債快速累積：</strong><br>
+                <span style="color: var(--text-sub); font-size: 18px;">每次需求變更都需手動更新流程與程式，錯誤頻發。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div style="margin-top: 30px; padding: 20px; background: var(--color-neutral); border-radius: 12px; border-left: 6px solid #E96A1C;">
+            <p style="font-size: 18px; color: var(--text-main); line-height: 1.7; margin-bottom: 12px;">
+              「我們嘗試過無數改善方法，但它們全都失敗了——因為規格與實作之間的鴻溝，是體系性問題。」
+            </p>
+            <p style="font-size: 20px; color: var(--color-accent); font-weight: 700;">
+              「當程式碼成為真相，文件就成了謊言。」
+            </p>
+          </div>
+        </div>
+
+        <div class="content-right">
+          <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+            <div style="position: relative; width: 450px; height: 500px;">
+
+              <!-- Top section: Spec document (faded) -->
+              <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 200px; height: 150px; background: white; border: 3px solid var(--color-neutral); border-radius: 12px; box-shadow: 0 4px 12px var(--shadow); opacity: 0.5; padding: 20px;">
+                <div style="font-size: 16px; font-weight: 700; color: var(--text-sub); margin-bottom: 10px;">📄 規格文件</div>
+                <div style="width: 80%; height: 6px; background: var(--color-neutral); border-radius: 2px; margin-bottom: 6px;"></div>
+                <div style="width: 90%; height: 6px; background: var(--color-neutral); border-radius: 2px; margin-bottom: 6px;"></div>
+                <div style="width: 70%; height: 6px; background: var(--color-neutral); border-radius: 2px;"></div>
+                <div style="position: absolute; top: -10px; right: -10px; background: #FFD93D; color: var(--text-main); padding: 4px 8px; border-radius: 4px; font-size: 12px; transform: rotate(15deg); box-shadow: 0 2px 8px rgba(0,0,0,0.1);">過時</div>
+              </div>
+
+              <!-- Arrow pointing down -->
+              <div style="position: absolute; top: 160px; left: 50%; transform: translateX(-50%); font-size: 40px; color: #E96A1C;">↓</div>
+              <div style="position: absolute; top: 165px; left: 50%; transform: translateX(-50%); width: 3px; height: 50px; background: #E96A1C; opacity: 0.3;"></div>
+
+              <!-- Bottom section: Code (bright and emphasized) -->
+              <div style="position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); width: 280px; height: 200px; background: var(--color-primary); border-radius: 12px; box-shadow: 0 12px 32px rgba(10, 37, 57, 0.3); padding: 20px; overflow: hidden;">
+                <div style="font-size: 18px; font-weight: 700; color: white; margin-bottom: 15px;">💻 程式碼 (真相)</div>
+                <div style="font-family: monospace; font-size: 12px; color: #4C827C; line-height: 1.6;">
+                  <div>function deploy() {</div>
+                  <div>&nbsp;&nbsp;// 實際邏輯</div>
+                  <div>&nbsp;&nbsp;execute();</div>
+                  <div>}</div>
+                </div>
+                <div style="position: absolute; top: 10px; right: 10px; background: var(--color-accent); color: white; padding: 4px 10px; border-radius: 4px; font-size: 14px; font-weight: 700;">✓ 唯一真相</div>
+              </div>
+
+              <!-- Warning signs around -->
+              <div style="position: absolute; bottom: 70px; left: 20px; font-size: 32px;">⚠️</div>
+              <div style="position: absolute; bottom: 70px; right: 20px; font-size: 32px;">⚠️</div>
+              <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); background: #FF6B6B; color: white; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);">技術債累積中</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: Three Concepts Overview -->
+    <div class="slide" data-slide="8">
+      <div class="slide-content" style="padding: 50px 80px; background: white;">
+        <div style="border-top: 4px solid var(--color-neutral); padding-top: 16px; margin-bottom: 32px;">
+          <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 8px;">
+            Scrum → AI-DLC → SDD：三次開發革命
+          </h2>
+        </div>
+
+        <!-- Three-column card layout -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 24px;">
+
+          <!-- Card 1: Scrum -->
+          <div style="background: var(--color-neutral); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px var(--shadow); transition: transform 0.3s ease;">
+            <div style="text-align: center; font-size: 52px; margin-bottom: 12px;">🧍‍♂️</div>
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 16px; border-bottom: 3px solid var(--color-primary); padding-bottom: 10px;">Scrum</h3>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">革命名稱</div>
+              <div style="font-size: 17px; color: var(--text-main); font-weight: 700;">人本流程革命</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">解決痛點</div>
+              <div style="font-size: 16px; color: var(--text-main); line-height: 1.5;">提升協作與透明度</div>
+            </div>
+
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">核心價值</div>
+              <div style="font-size: 16px; color: var(--text-main); line-height: 1.5;">人與流程對齊</div>
+            </div>
+          </div>
+
+          <!-- Card 2: AI-DLC -->
+          <div style="background: white; border: 3px solid var(--color-accent); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px var(--shadow); transition: transform 0.3s ease;">
+            <div style="text-align: center; font-size: 52px; margin-bottom: 12px;">🤖</div>
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 16px; border-bottom: 3px solid var(--color-accent); padding-bottom: 10px;">AI-DLC</h3>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">革命名稱</div>
+              <div style="font-size: 17px; color: var(--text-main); font-weight: 700;">AI 流程革命</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">解決痛點</div>
+              <div style="font-size: 16px; color: var(--text-main); line-height: 1.5;">消除流程瓶頸與知識孤島</div>
+            </div>
+
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px;">核心價值</div>
+              <div style="font-size: 16px; color: var(--text-main); line-height: 1.5;">AI 主導開發節奏</div>
+            </div>
+          </div>
+
+          <!-- Card 3: SDD -->
+          <div style="background: var(--color-primary); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px var(--shadow); transition: transform 0.3s ease;">
+            <div style="text-align: center; font-size: 52px; margin-bottom: 12px;">📜</div>
+            <h3 style="font-size: 24px; font-weight: 700; color: white; text-align: center; margin-bottom: 16px; border-bottom: 3px solid white; padding-bottom: 10px;">SDD</h3>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 6px;">革命名稱</div>
+              <div style="font-size: 17px; color: white; font-weight: 700;">想法產出革命</div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 6px;">解決痛點</div>
+              <div style="font-size: 16px; color: white; line-height: 1.5;">消除規格與實作落差</div>
+            </div>
+
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 6px;">核心價值</div>
+              <div style="font-size: 16px; color: white; line-height: 1.5;">想法即實作</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom tag -->
+        <div style="text-align: center; margin-top: 20px;">
+          <div style="display: inline-block; background: white; border: 2px solid var(--color-accent); color: var(--color-accent); padding: 10px 28px; border-radius: 20px; font-size: 18px; font-weight: 700; box-shadow: 0 4px 12px rgba(76, 130, 124, 0.2);">
+            「從人驅動 → 到 AI 協作 → 到想法驅動」
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: AI-DLC Concept -->
+    <div class="slide" data-slide="9">
+      <div class="slide-content" style="padding: 60px 100px; background: linear-gradient(135deg, #0A2539 0%, #163C58 100%); position: relative; display: flex; flex-direction: column; justify-content: center;">
+
+        <!-- Main Title -->
+        <div style="text-align: center; margin-bottom: 48px;">
+          <h1 style="font-size: 52px; font-weight: 700; color: white; margin-bottom: 20px; line-height: 1.3;">
+            AI-DLC 概念與核心思維
+          </h1>
+          <h2 style="font-size: 28px; font-weight: 400; color: rgba(255,255,255,0.85); margin-bottom: 0;">
+            AI 重新定義開發生命週期
+          </h2>
+        </div>
+
+        <!-- Centered Content -->
+        <div style="max-width: 900px; margin: 0 auto; color: white;">
+          <!-- Quote -->
+          <blockquote style="border-left: 4px solid var(--color-accent); padding-left: 24px; margin-bottom: 40px; font-style: italic; font-size: 24px; color: rgba(255,255,255,0.95); line-height: 1.6; text-align: left;">
+            當我們需要汽車時，不該執著於打造更快的馬車
+          </blockquote>
+
+          <ul style="list-style: none; font-size: 22px; line-height: 1.9; text-align: left;">
+            <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+              <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+              AWS 提出的 AI-DLC (AI-Driven Development Lifecycle)，讓 AI 成為流程核心。
+            </li>
+            <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+              <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+              AI 放到主駕駛座，由 AI 主動規劃、分解、生成，人類負責監督與決策。
+            </li>
+            <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+              <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+              三階段：Inception → Construction → Operations
+            </li>
+            <li style="margin-bottom: 24px; padding-left: 36px; position: relative;">
+              <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+              不只是「AI 幫你寫程式」，而是「AI 問你要做什麼」。
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bottom Tag -->
+        <div style="text-align: center; margin-top: 48px;">
+          <div style="display: inline-block; background: rgba(76, 130, 124, 0.2); border: 2px solid var(--color-accent); color: var(--color-accent); padding: 14px 36px; border-radius: 24px; font-size: 22px; font-weight: 700;">
+            「AI 從輔助者，變成開發流程的主角。」
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 10: AI-DLC Three Stages -->
+    <div class="slide" data-slide="10">
+      <div class="slide-content" style="padding: 60px 80px; background: linear-gradient(135deg, #0A2539 0%, #163C58 100%); position: relative;">
+
+        <!-- Main Title -->
+        <div style="text-align: center; margin-bottom: 48px;">
+          <h1 style="font-size: 52px; font-weight: 700; color: white; margin-bottom: 20px; line-height: 1.3;">
+            AI-DLC 概念與核心思維
+          </h1>
+          <h2 style="font-size: 28px; font-weight: 400; color: rgba(255,255,255,0.85); margin-bottom: 0;">
+            AI-DLC 的三大階段
+          </h2>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center;">
+
+          <!-- Left Column: Three Stages -->
+          <div style="color: white;">
+            <h3 style="font-size: 26px; font-weight: 700; color: var(--color-accent); margin-bottom: 32px;">三階段循環：</h3>
+
+            <!-- Stage 1 -->
+            <div style="background: rgba(255,255,255,0.1); border-left: 5px solid var(--color-accent); border-radius: 12px; padding: 24px; margin-bottom: 24px; transition: transform 0.3s ease;">
+              <div style="font-size: 22px; font-weight: 700; color: var(--color-accent); margin-bottom: 10px;">Inception（構思階段）</div>
+              <div style="font-size: 19px; color: rgba(255,255,255,0.9); line-height: 1.6;">AI 與團隊共同釐清想法</div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div style="background: rgba(255,255,255,0.1); border-left: 5px solid var(--color-accent); border-radius: 12px; padding: 24px; margin-bottom: 24px; transition: transform 0.3s ease;">
+              <div style="font-size: 22px; font-weight: 700; color: var(--color-accent); margin-bottom: 10px;">Construction（建構階段）</div>
+              <div style="font-size: 19px; color: rgba(255,255,255,0.9); line-height: 1.6;">AI 生成架構與程式</div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div style="background: rgba(255,255,255,0.1); border-left: 5px solid var(--color-accent); border-radius: 12px; padding: 24px; transition: transform 0.3s ease;">
+              <div style="font-size: 22px; font-weight: 700; color: var(--color-accent); margin-bottom: 10px;">Operations（營運階段）</div>
+              <div style="font-size: 19px; color: rgba(255,255,255,0.9); line-height: 1.6;">AI 持續監控與修正</div>
+            </div>
+          </div>
+
+          <!-- Right Column: Image -->
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <div style="background: white; border-radius: 16px; padding: 28px; box-shadow: 0 16px 48px rgba(0,0,0,0.4);">
+              <img src="assets/AI-DLC.png" alt="AI-DLC Diagram" style="width: 100%; max-width: 400px; height: auto; display: block; border-radius: 8px;">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 11: Inception Phase -->
+    <div class="slide" data-slide="11">
+      <div class="slide-content" style="position: relative; background: white;">
+        <!-- Top Bar -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 60px; background: var(--color-neutral);"></div>
+
+        <!-- Content Container -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 80px; align-items: center; height: 100%;">
+
+          <!-- Left Column: Text Content -->
+          <div>
+            <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; position: relative; padding-bottom: 16px;">
+              Inception：從想法到 Units of Work
+            </h2>
+            <div style="position: absolute; left: 80px; width: 80px; height: 6px; background: var(--color-accent); border-radius: 3px; margin-top: -10px;"></div>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-top: 28px; margin-bottom: 20px; font-weight: 700;">目標：</h3>
+            <p style="font-size: 18px; color: var(--text-main); line-height: 1.7; margin-bottom: 24px;">
+              把模糊的 Business Intent 變成可驗收的 Units of Work。
+            </p>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">方式：Mob Elaboration（集體細化）</h3>
+
+            <div style="background: #f8f8f8; border-left: 4px solid var(--color-accent); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+              <p style="font-size: 17px; color: var(--text-main); line-height: 1.7; margin-bottom: 12px;">
+                <strong>產品負責人</strong>描述想法（Intent）<br>
+                <strong style="color: var(--color-accent);">AI 主動提問：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 20px; font-size: 16px; color: var(--text-sub); line-height: 1.8;">
+                <li style="position: relative; padding-left: 24px; margin-bottom: 6px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  使用者是誰？
+                </li>
+                <li style="position: relative; padding-left: 24px; margin-bottom: 6px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  成功指標是什麼？
+                </li>
+                <li style="position: relative; padding-left: 24px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  有哪些限制條件？
+                </li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-neutral); border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+                <strong>輸出成果：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 0; font-size: 15px; color: var(--text-main); line-height: 1.7;">
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  明確化需求（User Stories、Constraints）
+                </li>
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  Units 清單（含 Definition of Done）
+                </li>
+                <li style="position: relative; padding-left: 20px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  初步 Bolt 計畫與依賴關係
+                </li>
+              </ul>
+            </div>
+
+            <div style="text-align: right; margin-top: 16px;">
+              <span style="display: inline-block; background: var(--color-accent); color: white; padding: 8px 20px; border-radius: 20px; font-size: 15px; font-weight: 700;">
+                AI 角色：需求分析師
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual -->
+          <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+            <div style="position: relative; width: 420px; height: 420px;">
+
+              <!-- Circular Flow Diagram -->
+              <svg width="420" height="420" viewBox="0 0 420 420" style="position: absolute; top: 0; left: 0;">
+                <!-- Outer Circle -->
+                <circle cx="210" cy="210" r="190" fill="none" stroke="#E5E0BE" stroke-width="8" opacity="0.5"/>
+
+                <!-- Intent Circle (Top) -->
+                <circle cx="210" cy="60" r="40" fill="#0A2539" opacity="0.9"/>
+                <text x="210" y="68" text-anchor="middle" fill="white" font-size="16" font-weight="700">Intent</text>
+
+                <!-- Questions Circle (Right) -->
+                <circle cx="340" cy="210" r="45" fill="#4C827C" opacity="0.9"/>
+                <text x="340" y="210" text-anchor="middle" fill="white" font-size="14" font-weight="700">AI</text>
+                <text x="340" y="228" text-anchor="middle" fill="white" font-size="13">Questions</text>
+
+                <!-- Units Circle (Bottom) -->
+                <circle cx="210" cy="360" r="45" fill="#0A2539"/>
+                <text x="210" y="360" text-anchor="middle" fill="white" font-size="14" font-weight="700">Units of</text>
+                <text x="210" y="378" text-anchor="middle" fill="white" font-size="14" font-weight="700">Work</text>
+
+                <!-- Design Circle (Left) -->
+                <circle cx="80" cy="210" r="45" fill="#4C827C" opacity="0.9"/>
+                <text x="80" y="218" text-anchor="middle" fill="white" font-size="14" font-weight="700">Design</text>
+
+                <!-- Center AI Icon -->
+                <circle cx="210" cy="210" r="55" fill="#4C827C" opacity="0.2"/>
+                <circle cx="210" cy="210" r="45" fill="#4C827C"/>
+                <text x="210" y="220" text-anchor="middle" fill="white" font-size="32">🤖</text>
+
+                <!-- Arrow Flow -->
+                <defs>
+                  <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#4C827C" />
+                  </marker>
+                </defs>
+
+                <!-- Arrows connecting circles (4-point flow) -->
+                <path d="M 230 85 Q 285 130 305 175" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+                <path d="M 320 250 Q 270 305 230 335" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+                <path d="M 190 335 Q 120 270 105 215" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+                <path d="M 100 175 Q 150 130 190 85" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+              </svg>
+
+              <!-- Labels around the circle -->
+              <div style="position: absolute; top: 120px; left: -10px; font-size: 14px; color: var(--text-sub); transform: rotate(-15deg); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                需求
+              </div>
+              <div style="position: absolute; top: 165px; right: -35px; font-size: 14px; color: var(--text-sub); transform: rotate(15deg); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                風險
+              </div>
+              <div style="position: absolute; bottom: 80px; right: 60px; font-size: 14px; color: var(--text-sub); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                Bolt
+              </div>
+              <div style="position: absolute; bottom: 80px; left: 60px; font-size: 14px; color: var(--text-sub); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                設計
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtitle at top -->
+        <div style="position: absolute; top: 12px; left: 80px; right: 80px; text-align: center;">
+          <p style="font-size: 18px; color: var(--text-sub); font-weight: 600;">Mob Elaboration：讓想法變成明確的工作單元</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 12: Construction Phase -->
+    <div class="slide" data-slide="12">
+      <div class="slide-content" style="padding: 60px 80px; background: white;">
+        <!-- Subtitle at top -->
+        <div style="text-align: center; margin-bottom: 16px;">
+          <p style="font-size: 18px; color: var(--text-sub); font-weight: 600;">Mob Programming：從 Units 到可運行系統</p>
+        </div>
+
+        <!-- Main Title -->
+        <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 12px; position: relative; padding-bottom: 16px;">
+          Construction：AI 與團隊共同構建系統
+        </h2>
+        <div style="width: 120px; height: 6px; background: var(--color-accent); border-radius: 3px; margin: 0 auto 32px;"></div>
+
+        <!-- Two Column Layout -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+
+          <!-- Left Column -->
+          <div>
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">目標：</h3>
+            <p style="font-size: 18px; color: var(--text-main); line-height: 1.7; margin-bottom: 28px;">
+              將 Units 轉化為可部署、可測試的系統。
+            </p>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">方式：Mob Construction / Mob Programming</h3>
+
+            <div style="background: #f8f8f8; border-left: 4px solid var(--color-accent); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+              <p style="font-size: 17px; color: var(--text-main); line-height: 1.8;">
+                <strong>1️⃣</strong> AI 擬定架構與領域模型（DDD）<br>
+                <strong>2️⃣</strong> AI 生成程式與測試（TDD/BDD）<br>
+                <strong>3️⃣</strong> 人類進行 Check：
+              </p>
+              <ul style="list-style: none; padding-left: 32px; font-size: 16px; color: var(--text-sub); margin-top: 8px; line-height: 1.7;">
+                <li style="position: relative; padding-left: 20px; margin-bottom: 6px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  審核架構決策
+                </li>
+                <li style="position: relative; padding-left: 20px; margin-bottom: 6px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  處理 trade-off
+                </li>
+                <li style="position: relative; padding-left: 20px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  審查 PR、優化效能
+                </li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-neutral); border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+                <strong>輸出成果：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 0; font-size: 15px; color: var(--text-main); line-height: 1.7;">
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  架構與設計工件（ADR、模型圖）
+                </li>
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  程式碼與對應測試、文件
+                </li>
+                <li style="position: relative; padding-left: 20px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  可部署的系統
+                </li>
+              </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+              <p style="font-size: 18px; color: var(--color-accent); font-weight: 700;">
+                「AI 不是取代程式設計師，而是讓人類回到決策中心。」
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: AI Roles Table -->
+          <div>
+            <h3 style="font-size: 22px; color: var(--color-primary); margin-bottom: 20px; font-weight: 700;">AI 角色：多重子代理（Claude Code Sub-Agent）</h3>
+
+            <table style="width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px var(--shadow);">
+              <thead>
+                <tr style="background: var(--color-primary);">
+                  <th style="padding: 16px; text-align: left; font-size: 18px; font-weight: 700; color: white; border-right: 1px solid rgba(255,255,255,0.2);">角色</th>
+                  <th style="padding: 16px; text-align: left; font-size: 18px; font-weight: 700; color: white;">功能</th>
+                </tr>
+              </thead>
+              <tbody style="background: white;">
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                  <td style="padding: 16px; font-size: 17px; font-weight: 700; color: var(--color-primary);">系統架構師</td>
+                  <td style="padding: 16px; font-size: 16px; color: var(--text-main);">套用 DDD 原則自動分界限上下文</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                  <td style="padding: 16px; font-size: 17px; font-weight: 700; color: var(--color-primary);">程式設計師</td>
+                  <td style="padding: 16px; font-size: 16px; color: var(--text-main);">生成程式碼與測試</td>
+                </tr>
+                <tr>
+                  <td style="padding: 16px; font-size: 17px; font-weight: 700; color: var(--color-primary);">品質守門員</td>
+                  <td style="padding: 16px; font-size: 16px; color: var(--text-main);">自動撰寫與執行測試</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Horizontal Flow Visualization -->
+            <div style="margin-top: 32px;">
+              <svg width="100%" height="120" viewBox="0 0 500 120">
+                <defs>
+                  <marker id="arrow-construction" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#4C827C" />
+                  </marker>
+                </defs>
+
+                <!-- Step 1: Architecture -->
+                <circle cx="50" cy="60" r="24" fill="#4C827C" opacity="0.9"/>
+                <text x="50" y="67" text-anchor="middle" fill="white" font-size="20">🏗️</text>
+                <text x="50" y="95" text-anchor="middle" font-size="14" fill="#0A2539" font-weight="700">架構</text>
+
+                <line x1="74" y1="60" x2="106" y2="60" stroke="#4C827C" stroke-width="3" marker-end="url(#arrow-construction)"/>
+
+                <!-- Step 2: Code -->
+                <circle cx="130" cy="60" r="24" fill="#4C827C" opacity="0.9"/>
+                <text x="130" y="67" text-anchor="middle" fill="white" font-size="20">💻</text>
+                <text x="130" y="95" text-anchor="middle" font-size="14" fill="#0A2539" font-weight="700">程式碼</text>
+
+                <line x1="154" y1="60" x2="186" y2="60" stroke="#4C827C" stroke-width="3" marker-end="url(#arrow-construction)"/>
+
+                <!-- Step 3: Test -->
+                <circle cx="210" cy="60" r="24" fill="#4C827C" opacity="0.9"/>
+                <text x="210" y="67" text-anchor="middle" fill="white" font-size="20">🧪</text>
+                <text x="210" y="95" text-anchor="middle" font-size="14" fill="#0A2539" font-weight="700">測試</text>
+
+                <line x1="234" y1="60" x2="266" y2="60" stroke="#4C827C" stroke-width="3" marker-end="url(#arrow-construction)"/>
+
+                <!-- Step 4: Deploy -->
+                <circle cx="290" cy="60" r="24" fill="#4C827C" opacity="0.9"/>
+                <text x="290" y="67" text-anchor="middle" fill="white" font-size="20">🚀</text>
+                <text x="290" y="95" text-anchor="middle" font-size="14" fill="#0A2539" font-weight="700">部署</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 13: Operations Phase -->
+    <div class="slide" data-slide="13">
+      <div class="slide-content" style="padding: 60px 80px; background: linear-gradient(135deg, #E5E0BE 0%, #f5f2e8 100%);">
+        <!-- Subtitle at top -->
+        <div style="text-align: center; margin-bottom: 16px;">
+          <p style="font-size: 18px; color: var(--text-sub); font-weight: 600;">AI 監控與優化：讓系統能觀測、能學習、能演化</p>
+        </div>
+
+        <!-- Main Title -->
+        <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 12px; position: relative; padding-bottom: 16px;">
+          Operations：AI 監控 × 自動優化
+        </h2>
+        <div style="width: 120px; height: 6px; background: var(--color-accent); border-radius: 3px; margin: 0 auto 32px;"></div>
+
+        <!-- Two Column Layout -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+
+          <!-- Left Column -->
+          <div>
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">目標：</h3>
+            <p style="font-size: 18px; color: var(--text-main); line-height: 1.7; margin-bottom: 28px;">
+              穩定上線、可觀測、可優化。
+            </p>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">方式：</h3>
+
+            <ul style="list-style: none; font-size: 17px; color: var(--text-main); line-height: 1.9; margin-bottom: 24px;">
+              <li style="position: relative; padding-left: 28px; margin-bottom: 12px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                AI 監控 Metrics / Logs / Traces，偵測異常。
+              </li>
+              <li style="position: relative; padding-left: 28px; margin-bottom: 12px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                提出建議：水平擴展、回滾、配置調整。
+              </li>
+              <li style="position: relative; padding-left: 28px; margin-bottom: 12px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                自動維護 IaC（Infrastructure as Code）。
+              </li>
+              <li style="position: relative; padding-left: 28px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                所有決策經人類審核後執行，並寫入 Playbook。
+              </li>
+            </ul>
+
+            <div style="background: white; border-radius: 8px; padding: 18px; margin-bottom: 20px; box-shadow: 0 4px 12px var(--shadow);">
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+                <strong>輸出成果：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 0; font-size: 15px; color: var(--text-main); line-height: 1.7;">
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  部署文件與 SLO/SLA 追蹤
+                </li>
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  Postmortem（事後回顧）
+                </li>
+                <li style="position: relative; padding-left: 20px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  營運知識回饋至 Inception / Construction 階段
+                </li>
+              </ul>
+            </div>
+
+            <div style="text-align: right;">
+              <span style="display: inline-block; background: var(--color-accent); color: white; padding: 8px 20px; border-radius: 20px; font-size: 15px; font-weight: 700;">
+                AI 角色：營運顧問
+              </span>
+            </div>
+
+            <div style="background: var(--color-primary); color: white; border-radius: 12px; padding: 20px; margin-top: 20px;">
+              <p style="font-size: 16px; line-height: 1.7; font-style: italic;">
+                「AI 不只監控系統，而是觀察團隊的決策模式，把錯誤變成演化的素材。」
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Circular Flow -->
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <div style="position: relative; width: 380px; height: 380px;">
+              <svg width="380" height="380" viewBox="0 0 380 380">
+                <defs>
+                  <marker id="arrow-ops" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#4C827C" />
+                  </marker>
+                </defs>
+
+                <!-- Outer Circle -->
+                <circle cx="190" cy="190" r="160" fill="none" stroke="#4C827C" stroke-width="6" opacity="0.3"/>
+
+                <!-- Monitor Circle (Top) -->
+                <circle cx="190" cy="50" r="38" fill="#4C827C"/>
+                <text x="190" y="58" text-anchor="middle" fill="white" font-size="16" font-weight="700">Monitor</text>
+
+                <!-- Optimize Circle (Right) -->
+                <circle cx="310" cy="190" r="38" fill="#4C827C"/>
+                <text x="310" y="198" text-anchor="middle" fill="white" font-size="16" font-weight="700">Optimize</text>
+
+                <!-- Learn Circle (Bottom) -->
+                <circle cx="190" cy="330" r="38" fill="#4C827C"/>
+                <text x="190" y="338" text-anchor="middle" fill="white" font-size="16" font-weight="700">Learn</text>
+
+                <!-- Adapt Circle (Left) -->
+                <circle cx="70" cy="190" r="38" fill="#4C827C"/>
+                <text x="70" y="198" text-anchor="middle" fill="white" font-size="16" font-weight="700">Adapt</text>
+
+                <!-- Center AI -->
+                <circle cx="190" cy="190" r="48" fill="#0A2539"/>
+                <text x="190" y="200" text-anchor="middle" fill="white" font-size="32">🤖</text>
+
+                <!-- Arrows -->
+                <path d="M 210 75 Q 265 115 285 160" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+                <path d="M 285 220 Q 240 275 210 305" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+                <path d="M 170 305 Q 115 275 95 220" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+                <path d="M 95 160 Q 130 95 170 70" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+              </svg>
+
+              <!-- Feedback arrow to Inception -->
+              <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: white; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(10, 37, 57, 0.3);">
+                回饋至 Inception
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tag -->
+        <div style="text-align: center; margin-top: 32px;">
+          <div style="display: inline-block; background: var(--color-primary); color: white; padding: 14px 36px; border-radius: 24px; font-size: 20px; font-weight: 700; box-shadow: 0 8px 24px rgba(10, 37, 57, 0.3);">
+            「AI-DLC 是會自己變強的開發生命週期。」
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 14: What is SDD (Spec-Driven Development) -->
+    <div class="slide" data-slide="14">
+      <div class="slide-content two-column" style="background: white; padding: 20px 80px;">
+        <!-- Top Bar -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 60px; background: var(--color-primary);"></div>
+
+        <!-- Left Column: Text Content -->
+        <div class="content-left" style="z-index: 1; position: relative; padding-top: 15px;">
+          <h2 style="font-size: 32px; font-weight: 700; color: var(--color-primary); margin-bottom: 12px; line-height: 1.3;">
+            什麼是 SDD<br>(Spec-Driven Development)？
+          </h2>
+          <p style="font-size: 18px; color: var(--text-sub); margin-bottom: 16px;">
+            一種由「規格主導，一切自動化」的開發新範式。
+          </p>
+
+          <!-- Definition Section -->
+          <div style="background: #f8f8f8; border-left: 5px solid var(--color-accent); border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+            <h3 style="font-size: 18px; color: var(--color-accent); margin-bottom: 10px; font-weight: 700;">📘 定義</h3>
+            <p style="font-size: 15px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+              SDD 是以 <strong>規格（Specification）</strong> 為<strong>唯一真相（Single Source of Truth）</strong>的開發方法論。
+            </p>
+            <p style="font-size: 14px; color: var(--text-sub); line-height: 1.5; margin-bottom: 6px;">
+              在這個模型中：
+            </p>
+            <ul style="list-style: none; padding-left: 0; font-size: 14px; color: var(--text-main); line-height: 1.6; margin-top: 4px; margin-bottom: 0;">
+              <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                規格不只是說明文件，而是可執行的系統資產。
+              </li>
+              <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                程式碼僅是最終輸出結果，而非唯一權威來源。
+              </li>
+              <li style="position: relative; padding-left: 20px; margin-bottom: 0;">
+                <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                當規格改變，系統會自動更新、生成與驗證。
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quote -->
+          <div style="background: var(--color-neutral); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; border-left: 4px solid var(--color-primary);">
+            <p style="font-size: 15px; color: var(--color-primary); font-weight: 700; line-height: 1.5;">
+              💬 SDD 讓「規格即系統」，讓想法變成可運行的真實。
+            </p>
+          </div>
+
+          <!-- Core Features -->
+          <div style="background: white; border: 2px solid var(--color-neutral); border-radius: 8px; padding: 14px;">
+            <h3 style="font-size: 16px; color: var(--color-primary); margin-bottom: 10px; font-weight: 700;">🧩 核心特點</h3>
+            <ul style="list-style: none; padding-left: 0; font-size: 14px; color: var(--text-main); line-height: 1.6;">
+              <li style="margin-bottom: 6px;"><strong style="color: var(--color-accent);">執行性規格</strong>：規格能直接生成可運行程式與測試</li>
+              <li style="margin-bottom: 6px;"><strong style="color: var(--color-accent);">演化式規格</strong>：AI 持續提問、更新與修正</li>
+              <li style="margin-bottom: 6px;"><strong style="color: var(--color-accent);">語意統一</strong>：規格以自然語言與結構化模型結合</li>
+              <li style="margin-bottom: 0;"><strong style="color: var(--color-accent);">一致性自修</strong>：AI 根據規格自動檢查與修正</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Diagram -->
+        <div class="content-right" style="z-index: 1; position: relative; padding-top: 40px; display: flex; align-items: center; justify-content: center;">
+          <div style="position: relative; width: 100%; max-width: 420px; height: 500px; display: flex; align-items: center; justify-content: center;">
+            <!-- Decorative background elements -->
+            <div style="position: absolute; top: 20px; right: 30px; width: 150px; height: 150px; background: var(--color-neutral); border-radius: 50%; opacity: 0.3;"></div>
+            <div style="position: absolute; top: 50px; right: 60px; width: 40px; height: 40px; background: var(--color-accent); border-radius: 50%; opacity: 0.4;"></div>
+            <div style="position: absolute; bottom: 100px; left: 30px; width: 60px; height: 60px; background: var(--color-accent); border-radius: 50%; opacity: 0.3;"></div>
+
+            <!-- Main Vertical Diagram -->
+            <div style="position: relative; z-index: 2;">
+              <!-- Top Box: Spec -->
+              <div style="background: white; border: 4px solid var(--color-accent); border-radius: 16px; padding: 32px 40px; box-shadow: 0 12px 32px var(--shadow); margin-bottom: 40px; text-align: center;">
+                <div style="font-size: 40px; margin-bottom: 12px;">📜</div>
+                <div style="font-size: 24px; font-weight: 700; color: var(--color-accent); margin-bottom: 8px;">規格（Spec）</div>
+                <div style="font-size: 15px; color: var(--text-sub); line-height: 1.5;">唯一真相<br>Single Source of Truth</div>
+              </div>
+
+              <!-- Arrow with label -->
+              <div style="text-align: center; margin-bottom: 20px;">
+                <svg width="60" height="80" viewBox="0 0 60 80">
+                  <defs>
+                    <marker id="arrow-sdd" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                      <polygon points="0 0, 10 3, 0 6" fill="#0A2539" />
+                    </marker>
+                  </defs>
+                  <line x1="30" y1="0" x2="30" y2="70" stroke="#0A2539" stroke-width="4" marker-end="url(#arrow-sdd)"/>
+                </svg>
+                <div style="background: white; border: 2px solid #0A2539; color: #0A2539; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 700; display: inline-block; margin-top: -10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                  自動生成
+                </div>
+              </div>
+
+              <!-- Bottom Box: Code -->
+              <div style="background: #E96A1C; border-radius: 16px; padding: 32px 40px; box-shadow: 0 12px 32px rgba(233, 106, 28, 0.3); text-align: center;">
+                <div style="font-size: 40px; margin-bottom: 12px;">💻</div>
+                <div style="font-size: 24px; font-weight: 700; color: white; margin-bottom: 8px;">程式碼（Code）</div>
+                <div style="font-size: 15px; color: rgba(255,255,255,0.9); line-height: 1.5;">輸出結果<br>Generated Output</div>
+              </div>
+
+              <!-- Bottom Quote -->
+              <div style="text-align: center; margin-top: 28px;">
+                <div style="display: inline-block; background: var(--color-primary); color: white; padding: 12px 24px; border-radius: 24px; font-size: 16px; font-weight: 700; box-shadow: 0 6px 20px rgba(10, 37, 57, 0.3);">
+                  「規格為源、程式為影」
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 15: SDD - Power Reversal -->
+    <div class="slide" data-slide="15">
+      <div class="slide-content" style="padding: 60px 80px; background: white;">
+        <h2 style="font-size: 42px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 16px;">
+          SDD - 從程式碼主導到規格主導
+        </h2>
+        <p style="font-size: 20px; color: var(--text-sub); text-align: center; margin-bottom: 48px;">
+          Spec-Driven Development 核心理念
+        </p>
+
+        <!-- Power Reversal Comparison -->
+        <div style="margin-bottom: 40px;">
+
+          <div style="display: flex; align-items: center; justify-content: center; gap: 24px;">
+            <!-- Traditional Development -->
+            <div style="flex: 1; background: #f8f8f8; border-radius: 16px; padding: 28px; box-shadow: 0 4px 12px var(--shadow);">
+              <h4 style="font-size: 20px; font-weight: 700; color: var(--text-sub); margin-bottom: 16px; text-align: center;">傳統開發</h4>
+              <ul style="list-style: none; padding: 0; font-size: 17px; line-height: 2;">
+                <li>程式碼是唯一真相</li>
+                <li>規格與實作漸行漸遠</li>
+                <li>需求變更手動更新</li>
+                <li>除錯 = 修補程式碼</li>
+              </ul>
+            </div>
+
+            <!-- Arrow -->
+            <div style="font-size: 48px; color: var(--color-accent); font-weight: 700;">→</div>
+
+            <!-- SDD -->
+            <div style="flex: 1; background: var(--color-neutral); border: 3px solid var(--color-accent); border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px var(--shadow);">
+              <h4 style="font-size: 20px; font-weight: 700; color: var(--color-accent); margin-bottom: 16px; text-align: center;">SDD</h4>
+              <ul style="list-style: none; padding: 0; font-size: 17px; line-height: 2; color: var(--text-main);">
+                <li><strong>規格是真相來源</strong></li>
+                <li><strong>規格與實作完全同步</strong></li>
+                <li><strong>修改規格自動重生成</strong></li>
+                <li><strong>除錯 = 修正規格</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Insights -->
+        <div style="background: white; border: 3px solid var(--color-primary); border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px var(--shadow);">
+          <h3 style="font-size: 24px; font-weight: 700; color: var(--color-primary); margin-bottom: 20px;">
+            💡 關鍵洞察
+          </h3>
+          <ul style="font-size: 19px; line-height: 1.8; color: var(--text-main);">
+            <li style="margin-bottom: 12px;"><strong style="color: var(--color-accent);">規格不再是「文件」，而是「可執行的資產」</strong></li>
+            <li><strong style="color: var(--color-accent);">開發者專注「想法」，而非「實作細節」</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 16: SDD Workflow Part 1 -->
+    <div class="slide" data-slide="16">
+      <div class="slide-content" style="padding: 60px 80px; background: linear-gradient(to bottom, white 0%, #fafafa 100%);">
+        <!-- Title Section -->
+        <div style="margin-bottom: 40px;">
+          <h2 style="font-size: 38px; font-weight: 700; color: var(--color-primary); margin-bottom: 12px;">
+            SDD - 從想法到規格
+          </h2>
+          <p style="font-size: 18px; color: var(--text-sub);">
+            AI 輔助將模糊想法轉化為結構化的 PRD 規格
+          </p>
+        </div>
+
+        <!-- Four Steps Vertical Flow -->
+        <div style="display: flex; gap: 48px;">
+          <!-- Left: Flow with icons -->
+          <div style="flex: 1; position: relative;">
+            <!-- Vertical line -->
+            <div style="position: absolute; left: 32px; top: 50px; bottom: 50px; width: 4px; background: linear-gradient(to bottom, var(--color-accent), var(--color-primary));"></div>
+
+            <!-- Step 1 -->
+            <div style="display: flex; gap: 20px; margin-bottom: 32px; position: relative;">
+              <div style="width: 64px; height: 64px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; box-shadow: 0 4px 12px var(--shadow); z-index: 1;">💡</div>
+              <div style="flex: 1;">
+                <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">1️⃣ 想法啟動</h3>
+                <p style="font-size: 16px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+                  從模糊或抽象的產品概念開始，AI 協助產品負責人將思路轉化為具體方向，讓腦海中的草圖迅速變成初步可討論的雛形。
+                </p>
+                <p style="font-size: 14px; color: var(--text-sub); font-style: italic;">
+                  💬 傳統方式需要多次會議，SDD 只需幾小時對話即可形成明確規格藍本。
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div style="display: flex; gap: 20px; margin-bottom: 32px; position: relative;">
+              <div style="width: 64px; height: 64px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; box-shadow: 0 4px 12px var(--shadow); z-index: 1;">🤖</div>
+              <div style="flex: 1;">
+                <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">2️⃣ AI 專家協作</h3>
+                <p style="font-size: 16px; color: var(--text-main); line-height: 1.6;">
+                  AI 主動識別模糊區與潛在風險，不斷提問並建立脈絡，確保規格完整。AI 在這階段扮演「共同設計師」角色。
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div style="display: flex; gap: 20px; margin-bottom: 32px; position: relative;">
+              <div style="width: 64px; height: 64px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; box-shadow: 0 4px 12px var(--shadow); z-index: 1;">📝</div>
+              <div style="flex: 1;">
+                <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">3️⃣ 規格細化</h3>
+                <p style="font-size: 16px; color: var(--text-main); line-height: 1.6;">
+                  團隊與 AI 一起迭代規格，補全邊界、定義測試條件與需求驗收標準。規格文件成為團隊溝通與後續自動化的基礎。
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div style="display: flex; gap: 20px; position: relative;">
+              <div style="width: 64px; height: 64px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; box-shadow: 0 4px 12px var(--shadow); z-index: 1;">✅</div>
+              <div style="flex: 1;">
+                <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">4️⃣ 結構化 PRD</h3>
+                <p style="font-size: 16px; color: var(--text-main); line-height: 1.6;">
+                  輸出具可追蹤性、可測試、可維護的 PRD。每個需求都具 Definition of Done，為後續自動生成與驗證鋪路。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Circular visual element -->
+          <div style="flex: 0.6; display: flex; align-items: center; justify-content: center;">
+            <div style="position: relative; width: 300px; height: 300px; background: var(--color-neutral); border-radius: 50%; opacity: 0.5; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px var(--shadow);">
+              <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 200px;">
+                <div style="font-size: 28px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">提問驅動</div>
+                <div style="font-size: 20px; color: var(--color-accent);">↓</div>
+                <div style="font-size: 28px; font-weight: 700; color: var(--color-primary);">結構化</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tag -->
+        <div style="margin-top: 32px; text-align: center;">
+          <span style="display: inline-block; background: var(--color-accent); color: white; padding: 10px 24px; border-radius: 24px; font-size: 16px; font-weight: 700; box-shadow: 0 4px 12px rgba(76, 130, 124, 0.3);">
+            提問驅動 × 結構化輸出 × 高速迭代
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 17: SDD Workflow Part 2 -->
+    <div class="slide" data-slide="17">
+      <div class="slide-content two-column" style="padding: 40px 80px 50px 80px; background: white; position: relative;">
+        <!-- Top decorative line -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent);"></div>
+
+        <!-- Left Column: Content -->
+        <div class="content-left" style="padding-right: 40px;">
+          <h2 style="font-size: 38px; font-weight: 700; color: var(--color-primary); margin-bottom: 12px;">
+            SDD - 自動化落地
+          </h2>
+          <p style="font-size: 18px; color: var(--text-sub); margin-bottom: 32px;">
+            從規格到實作，讓 AI 成為架構師與程式設計師
+          </p>
+
+          <!-- Section 1 -->
+          <div style="margin-bottom: 28px; padding: 20px; background: #f8f8f8; border-left: 5px solid var(--color-accent); border-radius: 8px;">
+            <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 10px;">
+              🏗️ AI 生成實作計畫
+            </h3>
+            <p style="font-size: 16px; color: var(--text-main); line-height: 1.7; margin-bottom: 8px;">
+              AI 由規格自動產出 Implementation Plan，涵蓋技術選型、資料模型與 API 設計。
+            </p>
+            <p style="font-size: 15px; color: var(--text-sub); line-height: 1.6;">
+              規格 → 架構 → 實作，流程全自動串接。
+            </p>
+          </div>
+
+          <!-- Section 2 -->
+          <div style="margin-bottom: 28px; padding: 20px; background: #f8f8f8; border-left: 5px solid var(--color-accent); border-radius: 8px;">
+            <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 10px;">
+              🔗 需求對應技術決策
+            </h3>
+            <p style="font-size: 16px; color: var(--text-main); line-height: 1.7;">
+              每項技術決策皆附有明確的文件化理由，每個架構元件可追蹤回特定需求，形成「雙向可追蹤鏈」。
+            </p>
+          </div>
+
+          <!-- Section 3 -->
+          <div style="padding: 20px; background: var(--color-neutral); border-left: 5px solid var(--color-primary); border-radius: 8px;">
+            <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 10px;">
+              ⚡ 規格驅動程式碼生成
+            </h3>
+            <p style="font-size: 16px; color: var(--text-main); line-height: 1.7; margin-bottom: 8px;">
+              規格一旦穩定，AI 即能自動生成可執行程式碼與測試。使用者故事成為端點行為、驗收情境化為測試案例。
+            </p>
+            <p style="font-size: 15px; color: var(--color-primary); font-weight: 700; font-style: italic;">
+              💡 從規格到程式，沒有中斷點。
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Diagram -->
+        <div class="content-right" style="display: flex; align-items: center; justify-content: center;">
+          <div style="position: relative; width: 100%; max-width: 380px;">
+            <!-- Card 1: Requirements Spec -->
+            <div style="background: white; border: 3px solid var(--color-primary); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 8px 24px var(--shadow);">
+              <div style="font-size: 28px; margin-bottom: 8px;">📋</div>
+              <div style="font-size: 20px; font-weight: 700; color: var(--color-primary);">需求規格</div>
+              <div style="font-size: 14px; color: var(--text-sub); margin-top: 6px;">PRD / User Stories</div>
+            </div>
+
+            <!-- Arrow down -->
+            <div style="text-align: center; margin-bottom: 20px;">
+              <svg width="40" height="40" viewBox="0 0 40 40">
+                <path d="M20 5 L20 30 M15 25 L20 30 L25 25" stroke="#E96A1C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Card 2: Implementation Plan -->
+            <div style="background: white; border: 3px solid var(--color-accent); border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 8px 24px var(--shadow);">
+              <div style="font-size: 28px; margin-bottom: 8px;">🏗️</div>
+              <div style="font-size: 20px; font-weight: 700; color: var(--color-accent);">實作計畫</div>
+              <div style="font-size: 14px; color: var(--text-sub); margin-top: 6px;">Architecture / API Design</div>
+            </div>
+
+            <!-- Arrow down -->
+            <div style="text-align: center; margin-bottom: 20px;">
+              <svg width="40" height="40" viewBox="0 0 40 40">
+                <path d="M20 5 L20 30 M15 25 L20 30 L25 25" stroke="#E96A1C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Card 3: Code + Tests -->
+            <div style="background: var(--color-primary); border-radius: 12px; padding: 24px; box-shadow: 0 12px 32px var(--shadow);">
+              <div style="font-size: 28px; margin-bottom: 8px;">💻</div>
+              <div style="font-size: 20px; font-weight: 700; color: white;">程式碼＋測試</div>
+              <div style="font-size: 14px; color: var(--color-neutral); margin-top: 6px;">Executable & Verified</div>
+            </div>
+
+            <!-- Background decorative dots -->
+            <div style="position: absolute; bottom: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, var(--color-accent) 2px, transparent 2px); background-size: 15px 15px; opacity: 0.2; z-index: -1;"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Tag -->
+        <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">
+          <span style="display: inline-block; background: var(--color-accent); color: white; padding: 10px 24px; border-radius: 24px; font-size: 16px; font-weight: 700; box-shadow: 0 4px 12px rgba(76, 130, 124, 0.3);">
+            規格即程式 × Traceable × 可驗證
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 18: SDD Workflow Part 3 -->
+    <div class="slide" data-slide="18">
+      <div class="slide-content" style="padding: 60px 80px; background: linear-gradient(to bottom, white 0%, #f8f8f8 100%);">
+        <!-- Title Section -->
+        <div style="margin-bottom: 40px; text-align: center;">
+          <h2 style="font-size: 38px; font-weight: 700; color: var(--color-primary); margin-bottom: 12px;">
+            SDD - 持續進化
+          </h2>
+          <p style="font-size: 18px; color: var(--text-sub);">
+            讓規格與系統共同演化，形成自我改善的生態
+          </p>
+        </div>
+
+        <!-- Three Cards Gallery -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px;">
+
+          <!-- Card 1: Data-Driven Improvement -->
+          <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px var(--shadow); transition: transform 0.3s ease; border-bottom: 4px solid var(--color-accent); position: relative;">
+            <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 64px; height: 64px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 12px var(--shadow);">
+              📊
+            </div>
+            <div style="margin-top: 40px;">
+              <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; text-align: center;">
+                數據驅動改進
+              </h3>
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.7; text-align: center;">
+                系統運行數據與例外事件自動回饋至規格，形成 AI 分析的「閉環改善機制」。
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Continuous Spec Evolution -->
+          <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px var(--shadow); transition: transform 0.3s ease; border-bottom: 4px solid var(--color-accent); position: relative;">
+            <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 64px; height: 64px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 12px var(--shadow);">
+              🔄
+            </div>
+            <div style="margin-top: 40px;">
+              <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; text-align: center;">
+                持續規格演化
+              </h3>
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.7; text-align: center;">
+                自動化工具鏈持續提煉與優化規格，讓每次更新都強化系統穩定性。
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Spec-Level Changes -->
+          <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 8px 24px var(--shadow); transition: transform 0.3s ease; border-bottom: 4px solid var(--color-accent); position: relative;">
+            <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 64px; height: 64px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 12px var(--shadow);">
+              🧩
+            </div>
+            <div style="margin-top: 40px;">
+              <h3 style="font-size: 22px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; text-align: center;">
+                規格層級變更
+              </h3>
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.7; text-align: center;">
+                當需求大幅調整時，可直接修改規格層級並重生系統，而非手動修補程式。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection Arrows (visual) -->
+        <div style="text-align: center; margin-bottom: 40px;">
+          <svg width="800" height="40" viewBox="0 0 800 40" style="display: block; margin: 0 auto;">
+            <path d="M 150 20 L 250 20 M 245 15 L 250 20 L 245 25" stroke="#E96A1C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M 550 20 L 650 20 M 645 15 L 650 20 L 645 25" stroke="#E96A1C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Bottom Quote/Tag -->
+        <div style="background: var(--color-neutral); border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 4px 12px var(--shadow);">
+          <p style="font-size: 24px; font-weight: 700; color: var(--color-primary); margin-bottom: 12px;">
+            「從修 bug 到修規格，從維護到演化」
+          </p>
+          <span style="display: inline-block; background: var(--color-accent); color: white; padding: 10px 24px; border-radius: 24px; font-size: 16px; font-weight: 700; box-shadow: 0 4px 12px rgba(76, 130, 124, 0.3);">
+            持續演化 × 自我改善 × 智慧維護
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigation UI -->
+  <div class="progress-bar"></div>
+  <div class="slide-number"><span id="current-slide">1</span> / <span id="total-slides">18</span></div>
+  <div class="nav-dots"></div>
+
+  <script>
+    // Presentation state
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const progressBar = document.querySelector('.progress-bar');
+    const currentSlideNum = document.getElementById('current-slide');
+    const totalSlidesNum = document.getElementById('total-slides');
+    const navDots = document.querySelector('.nav-dots');
+
+    // Initialize
+    totalSlidesNum.textContent = totalSlides;
+
+    // Create navigation dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('nav-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      navDots.appendChild(dot);
+    }
+
+    // Update slide display
+    function updateSlide() {
+      slides.forEach((slide, index) => {
+        slide.classList.remove('active');
+        if (index === currentSlide) {
+          slide.classList.add('active');
+        }
+      });
+
+      // Update progress
+      const progress = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = progress + '%';
+      currentSlideNum.textContent = currentSlide + 1;
+
+      // Update dots
+      document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+
+      // Update URL hash
+      window.location.hash = `slide-${currentSlide + 1}`;
+    }
+
+    // Navigation functions
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateSlide();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      switch(e.key) {
+        case 'ArrowRight':
+        case ' ':
+          e.preventDefault();
+          nextSlide();
+          break;
+        case 'ArrowLeft':
+          e.preventDefault();
+          prevSlide();
+          break;
+        case 'Home':
+          e.preventDefault();
+          goToSlide(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          goToSlide(totalSlides - 1);
+          break;
+      }
+    });
+
+    // Handle hash navigation
+    window.addEventListener('load', () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const match = hash.match(/slide-(\d+)/);
+        if (match) {
+          const slideNum = parseInt(match[1]) - 1;
+          goToSlide(slideNum);
+        }
+      }
+    });
+
+    // Touch/swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 50) {
+        nextSlide();
+      }
+      if (touchEndX > touchStartX + 50) {
+        prevSlide();
+      }
+    }
+
+    // Click navigation (optional)
+    document.addEventListener('click', (e) => {
+      const slideContent = e.target.closest('.slide-content');
+      if (slideContent && !e.target.closest('.nav-dot')) {
+        const rect = slideContent.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        if (clickX > rect.width * 0.7) {
+          nextSlide();
+        } else if (clickX < rect.width * 0.3) {
+          prevSlide();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
