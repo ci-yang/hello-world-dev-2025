@@ -65,6 +65,21 @@
       overflow: hidden;
     }
 
+    .presentation.fullscreen-active,
+    .presentation:fullscreen,
+    .presentation:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .presentation.fullscreen-active .slide-content,
+    .presentation:fullscreen .slide-content,
+    .presentation:-webkit-full-screen .slide-content {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+    }
+
     /* Title Hero Slide */
     .title-hero {
       display: flex;
@@ -2705,6 +2720,7 @@
     const currentSlideNum = document.getElementById('current-slide');
     const totalSlidesNum = document.getElementById('total-slides');
     const navDots = document.querySelector('.nav-dots');
+    const presentation = document.querySelector('.presentation');
 
     // Initialize
     totalSlidesNum.textContent = totalSlides;
@@ -2764,7 +2780,41 @@
     }
 
     // Keyboard navigation
+    function syncFullscreenState() {
+      const isFullScreen = document.fullscreenElement || document.webkitFullscreenElement;
+      if (presentation) {
+        presentation.classList.toggle('fullscreen-active', Boolean(isFullScreen));
+      }
+    }
+
+    function toggleFullscreen() {
+      const isFullScreen = document.fullscreenElement || document.webkitFullscreenElement;
+
+      if (!isFullScreen) {
+        const request = presentation?.requestFullscreen?.();
+        if (request && typeof request.catch === 'function') {
+          request.catch(() => {});
+        } else if (presentation?.webkitRequestFullscreen) {
+          presentation.webkitRequestFullscreen();
+        }
+      } else {
+        const exit = document.exitFullscreen?.();
+        if (exit && typeof exit.catch === 'function') {
+          exit.catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+      syncFullscreenState();
+    }
+
     document.addEventListener('keydown', (e) => {
+      if (e.key && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+
       switch(e.key) {
         case 'ArrowRight':
         case ' ':
@@ -2785,6 +2835,10 @@
           break;
       }
     });
+
+    document.addEventListener('fullscreenchange', syncFullscreenState);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenState);
+    syncFullscreenState();
 
     // Handle hash navigation
     window.addEventListener('load', () => {
