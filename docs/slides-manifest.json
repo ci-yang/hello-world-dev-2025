@@ -136,5 +136,35 @@
     "html": "slides/claude-code.html",
     "markdown": "docs/pages/claude-code.md",
     "title": "Claude Code"
+  },
+  {
+    "id": 24,
+    "html": "slides/to-do-list.html",
+    "markdown": "docs/pages/to-do-list.md",
+    "title": "SSD AI Sprint 下的 To Do List 實踐"
+  },
+  {
+    "id": 25,
+    "html": "slides/create-pm.html",
+    "markdown": "docs/pages/create-pm.md",
+    "title": "建立撰寫 PRD 的同事"
+  },
+  {
+    "id": 26,
+    "html": "slides/create-ba.html",
+    "markdown": "docs/pages/create-ba.md",
+    "title": "建立拆分 User Story 的同事"
+  },
+  {
+    "id": 27,
+    "html": "slides/create-design.html",
+    "markdown": "docs/pages/create-design.md",
+    "title": "建立產出 UI/UX Design 的同事"
+  },
+  {
+    "id": 28,
+    "html": "slides/create-rd.html",
+    "markdown": "docs/pages/create-rd.md",
+    "title": "建立負責開發的同事"
   }
 ]

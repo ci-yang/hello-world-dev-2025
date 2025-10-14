@@ -1,0 +1,107 @@
+<!-- Source: docs/pages/to-do-list.md -->
+<div class="slide-content" style="padding: 60px 80px; background: linear-gradient(to bottom, white 0%, #fafafa 100%);">
+  <!-- Title Section -->
+  <div style="margin-bottom: 36px;">
+    <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); margin-bottom: 10px; position: relative; padding-bottom: 16px;">
+      SSD AI Sprint 下的 To Do List 實踐
+      <span style="position: absolute; bottom: 0; left: 0; width: 100px; height: 6px; background: var(--color-accent); border-radius: 3px; display: block;"></span>
+    </h2>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+    <!-- Left: Requirement Card -->
+    <div>
+      <div style="background: white; border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px var(--shadow); border-left: 6px solid var(--color-accent); height: 100%;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+          <div style="width: 48px; height: 48px; background: var(--color-accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;">💡</div>
+          <h3 style="font-size: 26px; font-weight: 700; color: var(--color-primary);">需求</h3>
+        </div>
+
+        <div style="background: var(--color-neutral); border-radius: 12px; padding: 24px;">
+          <p style="font-size: 17px; color: var(--text-main); line-height: 1.7; margin-bottom: 16px;">
+            想要比較直覺的 ToDo List，在 Mac 的 Menu Bar 就可以直接打開使用
+          </p>
+
+          <div style="background: white; border-radius: 8px; padding: 16px; margin-bottom: 14px;">
+            <p style="font-size: 15px; color: var(--text-main); line-height: 1.6;">
+              ✓ 只輸入<strong style="color: var(--color-accent);">簡單的任務名稱</strong>就好
+            </p>
+          </div>
+
+          <div style="background: white; border-radius: 8px; padding: 16px;">
+            <p style="font-size: 15px; color: var(--text-main); line-height: 1.6;">
+              ✓ 有想到要設定多餘的東西<strong style="color: var(--color-accent);">再打開主視窗設定</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Process Card -->
+    <div>
+      <div style="background: white; border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px var(--shadow); border-left: 6px solid var(--color-primary); height: 100%;">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+          <div style="width: 48px; height: 48px; background: var(--color-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;">🚀</div>
+          <h3 style="font-size: 26px; font-weight: 700; color: var(--color-primary);">開發流程</h3>
+        </div>
+
+        <div style="background: rgba(10,37,57,0.04); border-radius: 12px; padding: 24px;">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <span style="display: inline-block; background: var(--color-primary); color: white; padding: 10px 24px; border-radius: 20px; font-size: 18px; font-weight: 700; box-shadow: 0 4px 12px rgba(10,37,57,0.25);">
+              SDD AI Sprint
+            </span>
+          </div>
+
+          <!-- Process Steps -->
+          <div style="position: relative;">
+            <!-- Vertical line -->
+            <div style="position: absolute; left: 18px; top: 12px; bottom: 12px; width: 3px; background: linear-gradient(to bottom, var(--color-accent), var(--color-primary));"></div>
+
+            <!-- Step 1 -->
+            <div style="display: flex; gap: 16px; margin-bottom: 18px; position: relative;">
+              <div style="width: 36px; height: 36px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; box-shadow: 0 2px 8px var(--shadow); z-index: 1;">1</div>
+              <div style="flex: 1; background: white; border-radius: 8px; padding: 10px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <p style="font-size: 15px; color: var(--text-main); font-weight: 600;">意圖啟動</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div style="display: flex; gap: 16px; margin-bottom: 18px; position: relative;">
+              <div style="width: 36px; height: 36px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; box-shadow: 0 2px 8px var(--shadow); z-index: 1;">2</div>
+              <div style="flex: 1; background: white; border-radius: 8px; padding: 10px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <p style="font-size: 15px; color: var(--text-main); font-weight: 600;">AI 專家協作</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div style="display: flex; gap: 16px; margin-bottom: 18px; position: relative;">
+              <div style="width: 36px; height: 36px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; box-shadow: 0 2px 8px var(--shadow); z-index: 1;">3</div>
+              <div style="flex: 1; background: white; border-radius: 8px; padding: 10px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <p style="font-size: 15px; color: var(--text-main); font-weight: 600;">規格細化</p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div style="display: flex; gap: 16px; position: relative;">
+              <div style="width: 36px; height: 36px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; box-shadow: 0 2px 8px var(--shadow); z-index: 1;">4</div>
+              <div style="flex: 1; background: white; border-radius: 8px; padding: 10px 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                <p style="font-size: 15px; color: var(--text-main); font-weight: 600;">自動化落地</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Decorative Element -->
+  <div style="position: absolute; bottom: 60px; right: 80px; width: 120px; height: 120px; background: var(--color-neutral); border-radius: 50%; opacity: 0.3;"></div>
+
+  <!-- Bottom Tag -->
+  <div style="margin-top: 32px; text-align: center; position: relative; z-index: 1;">
+    <span style="display: inline-block; background: var(--color-accent); color: white; padding: 8px 22px; border-radius: 20px; font-size: 15px; font-weight: 700; box-shadow: 0 4px 12px rgba(76, 130, 124, 0.3);">
+      直覺設計 × 快速迭代 × AI 驅動
+    </span>
+  </div>
+</div>
