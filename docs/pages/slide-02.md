@@ -7,6 +7,7 @@
 **內容架構**
 - 楊騏 (Jason Yang)
 - ViewSonic Sr Full Stack Engineer
+- 角色標籤：Scrum Master、FE / BE、Tech Lead、PM
 - 鐵人賽作品：
   - **從 0 到 1：30 篇文章帶你玩轉 Electron 與 React**
   - **AI-Driven Development - 個人開發者的敏捷實踐**

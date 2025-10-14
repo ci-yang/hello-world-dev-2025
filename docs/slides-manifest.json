@@ -130,5 +130,11 @@
     "html": "slides/page-23.html",
     "markdown": "docs/pages/page-23.md",
     "title": "我的 AI Development Flow"
+  },
+  {
+    "id": 23,
+    "html": "slides/claude-code.html",
+    "markdown": "docs/pages/claude-code.md",
+    "title": "Claude Code"
   }
 ]

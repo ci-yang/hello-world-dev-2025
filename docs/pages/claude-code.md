@@ -10,7 +10,7 @@ CLAUDE.md - AI Memory
 /commands - 魔法咒語
 
 右邊
-@docs/pages/claude-code.md
+assets/claude-code.png
 
 設計：
 標語要用特別的樣式（也是我們的設計色）
