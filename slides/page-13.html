@@ -1,0 +1,117 @@
+<!-- Source: docs/pages/page-13.md -->
+<div class="slide-content" style="padding: 60px 80px; background: linear-gradient(135deg, #E5E0BE 0%, #f5f2e8 100%);">
+        <!-- Subtitle at top -->
+        <div style="text-align: center; margin-bottom: 16px;">
+          <p style="font-size: 18px; color: var(--text-sub); font-weight: 600;">AI 監控與優化：讓系統能觀測、能學習、能演化</p>
+        </div>
+
+        <!-- Main Title -->
+        <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); text-align: center; margin-bottom: 12px; position: relative; padding-bottom: 16px;">
+          Operations：AI 監控 × 自動優化
+        </h2>
+        <div style="width: 120px; height: 6px; background: var(--color-accent); border-radius: 3px; margin: 0 auto 32px;"></div>
+
+        <!-- Two Column Layout -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+
+          <!-- Left Column -->
+          <div>
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">目標：穩定上線、可觀測、可優化。</h3>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">方式：</h3>
+
+            <ul style="list-style: none; font-size: 17px; color: var(--text-main); line-height: 1.9; margin-bottom: 24px;">
+              <li style="position: relative; padding-left: 28px; margin-bottom: 12px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                AI 監控 Metrics / Logs / Traces，偵測異常。
+              </li>
+              <li style="position: relative; padding-left: 28px; margin-bottom: 12px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                提出建議：水平擴展、回滾、配置調整。
+              </li>
+              <li style="position: relative; padding-left: 28px; margin-bottom: 12px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                自動維護 IaC（Infrastructure as Code）。
+              </li>
+              <li style="position: relative; padding-left: 28px;">
+                <span style="position: absolute; left: 0; color: var(--color-accent); font-weight: 700;">▸</span>
+                所有決策經人類審核後執行，並寫入 Playbook。
+              </li>
+            </ul>
+
+            <div style="background: white; border-radius: 8px; padding: 18px; margin-bottom: 20px; box-shadow: 0 4px 12px var(--shadow);">
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+                <strong>輸出成果：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 0; font-size: 15px; color: var(--text-main); line-height: 1.7;">
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  部署文件與 SLO/SLA 追蹤
+                </li>
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  Postmortem（事後回顧）
+                </li>
+                <li style="position: relative; padding-left: 20px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  營運知識回饋至 Inception / Construction 階段
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Circular Flow -->
+          <div style="display: flex; justify-content: center; align-items: center;">
+            <div style="position: relative; width: 380px; height: 380px;">
+              <svg width="380" height="380" viewBox="0 0 380 380">
+                <defs>
+                  <marker id="arrow-ops" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#4C827C" />
+                  </marker>
+                </defs>
+
+                <!-- Outer Circle -->
+                <circle cx="190" cy="190" r="160" fill="none" stroke="#4C827C" stroke-width="6" opacity="0.3"/>
+
+                <!-- Monitor Circle (Top) -->
+                <circle cx="190" cy="50" r="38" fill="#4C827C"/>
+                <text x="190" y="58" text-anchor="middle" fill="white" font-size="16" font-weight="700">Monitor</text>
+
+                <!-- Optimize Circle (Right) -->
+                <circle cx="310" cy="190" r="38" fill="#4C827C"/>
+                <text x="310" y="198" text-anchor="middle" fill="white" font-size="16" font-weight="700">Optimize</text>
+
+                <!-- Learn Circle (Bottom) -->
+                <circle cx="190" cy="330" r="38" fill="#4C827C"/>
+                <text x="190" y="338" text-anchor="middle" fill="white" font-size="16" font-weight="700">Learn</text>
+
+                <!-- Adapt Circle (Left) -->
+                <circle cx="70" cy="190" r="38" fill="#4C827C"/>
+                <text x="70" y="198" text-anchor="middle" fill="white" font-size="16" font-weight="700">Adapt</text>
+
+                <!-- Center AI -->
+                <circle cx="190" cy="190" r="48" fill="#0A2539"/>
+                <text x="190" y="200" text-anchor="middle" fill="white" font-size="32">🤖</text>
+
+                <!-- Arrows -->
+                <path d="M 210 75 Q 265 115 285 160" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+                <path d="M 285 220 Q 240 275 210 305" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+                <path d="M 170 305 Q 115 275 95 220" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+                <path d="M 95 160 Q 130 95 170 70" fill="none" stroke="#4C827C" stroke-width="4" marker-end="url(#arrow-ops)" opacity="0.8"/>
+              </svg>
+
+              <!-- Feedback arrow to Inception -->
+              <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: white; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(10, 37, 57, 0.3);">
+                回饋至 Inception
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tag -->
+        <div style="text-align: center; margin-top: 32px;">
+          <div style="display: inline-block; background: var(--color-primary); color: white; padding: 14px 36px; border-radius: 24px; font-size: 18px; font-weight: 700; box-shadow: 0 8px 24px rgba(10, 37, 57, 0.3);">
+            「AI-DLC 是會自己變強的開發生命週期。」
+          </div>
+        </div>
+      </div>

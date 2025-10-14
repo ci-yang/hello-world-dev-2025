@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "html": "slides/slide-01.html",
+    "markdown": null,
+    "title": "不是用 AI，而是和 AI 一起工作"
+  },
+  {
+    "id": 2,
+    "html": "slides/slide-02.html",
+    "markdown": null,
+    "title": "自我介紹"
+  },
+  {
+    "id": 3,
+    "html": "slides/slide-03.html",
+    "markdown": null,
+    "title": "今天的議程"
+  },
+  {
+    "id": 4,
+    "html": "slides/page-4.html",
+    "markdown": "docs/pages/page-4.md",
+    "title": "個人開發者的困境 / 效率與焦慮的拉扯"
+  },
+  {
+    "id": 5,
+    "html": "slides/page-5.html",
+    "markdown": "docs/pages/page-5.md",
+    "title": "小團隊的困境 / 溝通與速度的拔河"
+  },
+  {
+    "id": 6,
+    "html": "slides/page-6.html",
+    "markdown": "docs/pages/page-6.md",
+    "title": "傳統 Scrum 的困境"
+  },
+  {
+    "id": 7,
+    "html": "slides/page-7.html",
+    "markdown": "docs/pages/page-7.md",
+    "title": "程式碼主導的困境"
+  },
+  {
+    "id": 8,
+    "html": "slides/page-9.html",
+    "markdown": "docs/pages/page-9.md",
+    "title": "AI-DLC 概念與核心思維"
+  },
+  {
+    "id": 9,
+    "html": "slides/page-10.html",
+    "markdown": "docs/pages/page-10.md",
+    "title": "AI-DLC 概念與核心思維"
+  },
+  {
+    "id": 10,
+    "html": "slides/page-11.html",
+    "markdown": "docs/pages/page-11.md",
+    "title": "Inception"
+  },
+  {
+    "id": 11,
+    "html": "slides/page-12.html",
+    "markdown": "docs/pages/page-12.md",
+    "title": "Construction：AI 與團隊共同構建系統"
+  },
+  {
+    "id": 12,
+    "html": "slides/page-13.html",
+    "markdown": "docs/pages/page-13.md",
+    "title": "Operations：AI 監控 × 自動優化"
+  },
+  {
+    "id": 13,
+    "html": "slides/page-14.html",
+    "markdown": "docs/pages/page-14.md",
+    "title": "什麼是 SDD / (Spec-Driven Development)？"
+  },
+  {
+    "id": 14,
+    "html": "slides/page-15.html",
+    "markdown": "docs/pages/page-15.md",
+    "title": "SDD - 從程式碼主導到規格主導"
+  },
+  {
+    "id": 15,
+    "html": "slides/page-16.html",
+    "markdown": "docs/pages/page-16.md",
+    "title": "SDD - 從想法到規格"
+  },
+  {
+    "id": 16,
+    "html": "slides/page-17.html",
+    "markdown": "docs/pages/page-17.md",
+    "title": "SDD - 自動化落地"
+  },
+  {
+    "id": 17,
+    "html": "slides/page-18.html",
+    "markdown": "docs/pages/page-18.md",
+    "title": "SDD - 持續進化"
+  },
+  {
+    "id": 18,
+    "html": "slides/page-19.html",
+    "markdown": "docs/pages/page-19.md",
+    "title": "AI Development Flow"
+  },
+  {
+    "id": 19,
+    "html": "slides/page-8.html",
+    "markdown": "docs/pages/page-8.md",
+    "title": "Scrum → AI-DLC → SDD：三次開發革命"
+  },
+  {
+    "id": 20,
+    "html": "slides/page-20.html",
+    "markdown": "docs/pages/page-20.md",
+    "title": "個人實踐 AI 開發流程"
+  },
+  {
+    "id": 21,
+    "html": "slides/page-21.html",
+    "markdown": "docs/pages/page-21.md",
+    "title": "開發團隊介紹（一）：前期角色"
+  },
+  {
+    "id": 22,
+    "html": "slides/page-22.html",
+    "markdown": "docs/pages/page-22.md",
+    "title": "開發團隊介紹（二）：中後期角色"
+  },
+  {
+    "id": 23,
+    "html": "slides/page-23.html",
+    "markdown": "docs/pages/page-23.md",
+    "title": "我的 AI Development Flow"
+  }
+]

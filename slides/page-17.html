@@ -1,0 +1,101 @@
+<!-- Source: docs/pages/page-17.md -->
+<div class="slide-content two-column" style="padding: 60px 80px; background: white; position: relative;">
+        <!-- Top decorative line -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent);"></div>
+
+        <!-- Left Column: Content -->
+        <div class="content-left" style="padding-right: 40px;">
+          <h2 style="font-size: 34px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">
+            SDD - 自動化落地
+          </h2>
+          <p style="font-size: 16px; color: var(--text-sub); margin-bottom: 22px;">
+            從規格到實作，讓 AI 成為架構師與程式設計師
+          </p>
+
+          <!-- Section 1 -->
+          <div style="margin-bottom: 18px; padding: 16px; background: #f8f8f8; border-left: 5px solid var(--color-accent); border-radius: 8px;">
+            <h3 style="font-size: 19px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">
+              AI 生成實作計畫
+            </h3>
+            <p style="font-size: 15px; color: var(--text-main); line-height: 1.5; margin-bottom: 8px;">
+              AI 由規格自動產出 Implementation Plan，涵蓋技術選型、資料模型與 API 設計。
+            </p>
+            <p style="font-size: 14px; color: var(--text-sub); line-height: 1.4;">
+              規格 → 架構 → 實作，流程全自動串接。
+            </p>
+          </div>
+
+          <!-- Section 2 -->
+          <div style="margin-bottom: 18px; padding: 16px; background: #f8f8f8; border-left: 5px solid var(--color-accent); border-radius: 8px;">
+            <h3 style="font-size: 19px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">
+              需求對應技術決策
+            </h3>
+            <p style="font-size: 15px; color: var(--text-main); line-height: 1.5;">
+              每項技術決策皆附有明確的文件化理由，每個架構元件可追蹤回特定需求，形成「雙向可追蹤鏈」。
+            </p>
+          </div>
+
+          <!-- Section 3 -->
+          <div style="padding: 16px; background: var(--color-neutral); border-left: 5px solid var(--color-primary); border-radius: 8px;">
+            <h3 style="font-size: 19px; font-weight: 700; color: var(--color-primary); margin-bottom: 8px;">
+              規格驅動程式碼生成
+            </h3>
+            <p style="font-size: 15px; color: var(--text-main); line-height: 1.5; margin-bottom: 8px;">
+              規格一旦穩定，AI 即能自動生成可執行程式碼與測試。使用者故事成為端點行為、驗收情境化為測試案例。
+            </p>
+            <p style="font-size: 14px; color: var(--color-primary); font-weight: 700; font-style: italic;">
+              從規格到程式，沒有中斷點。
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Visual Diagram -->
+        <div class="content-right" style="display: flex; align-items: center; justify-content: center;">
+          <div style="position: relative; width: 100%; max-width: 340px;">
+            <!-- Card 1: Requirements Spec -->
+            <div style="background: white; border: 3px solid var(--color-primary); border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 24px var(--shadow);">
+              <div style="font-size: 24px; margin-bottom: 6px;">📋</div>
+              <div style="font-size: 18px; font-weight: 700; color: var(--color-primary);">需求規格</div>
+              <div style="font-size: 13px; color: var(--text-sub); margin-top: 4px;">PRD / User Stories</div>
+            </div>
+
+            <!-- Arrow down -->
+            <div style="text-align: center; margin-bottom: 20px;">
+              <svg width="32" height="28" viewBox="0 0 32 28">
+                <path d="M16 2 L16 22 M12 18 L16 22 L20 18" stroke="#E96A1C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Card 2: Implementation Plan -->
+            <div style="background: white; border: 3px solid var(--color-accent); border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 24px var(--shadow);">
+              <div style="font-size: 24px; margin-bottom: 6px;">🏗️</div>
+              <div style="font-size: 18px; font-weight: 700; color: var(--color-accent);">實作計畫</div>
+              <div style="font-size: 13px; color: var(--text-sub); margin-top: 4px;">Architecture / API Design</div>
+            </div>
+
+            <!-- Arrow down -->
+            <div style="text-align: center; margin-bottom: 20px;">
+              <svg width="32" height="28" viewBox="0 0 32 28">
+                <path d="M16 2 L16 22 M12 18 L16 22 L20 18" stroke="#E96A1C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <!-- Card 3: Code + Tests -->
+            <div style="background: var(--color-primary); border-radius: 12px; padding: 18px; box-shadow: 0 12px 32px var(--shadow);">
+              <div style="font-size: 24px; margin-bottom: 6px;">💻</div>
+              <div style="font-size: 18px; font-weight: 700; color: white;">程式碼＋測試</div>
+              <div style="font-size: 13px; color: var(--color-neutral); margin-top: 4px;">Executable & Verified</div>
+            </div>
+
+            <!-- Background decorative dots -->
+            <div style="position: absolute; bottom: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, var(--color-accent) 2px, transparent 2px); background-size: 15px 15px; opacity: 0.2; z-index: -1;"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Tag -->
+        <div style="position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);">
+          <span style="display: inline-block; background: var(--color-accent); color: white; padding: 7px 20px; border-radius: 20px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 12px rgba(76, 130, 124, 0.3);">
+            規格即程式 × Traceable × 可驗證
+          </span>
+        </div>
+      </div>

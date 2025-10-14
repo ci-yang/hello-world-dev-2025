@@ -1,0 +1,139 @@
+<!-- Source: docs/pages/page-11.md -->
+<div class="slide-content" style="position: relative; background: white;">
+        <!-- Top Bar -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 60px; background: var(--color-neutral);"></div>
+
+        <!-- Content Container -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 80px; align-items: center; height: 100%;">
+
+          <!-- Left Column: Text Content -->
+          <div>
+            <h2 style="font-size: 40px; font-weight: 700; color: var(--color-primary); margin-bottom: 16px; position: relative; padding-bottom: 16px;">
+              Inception
+            </h2>
+            <div style="position: absolute; left: 80px; width: 80px; height: 6px; background: var(--color-accent); border-radius: 3px; margin-top: -10px;"></div>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-top: 28px; margin-bottom: 20px; font-weight: 700;">目標：</h3>
+            <p style="font-size: 18px; color: var(--text-main); line-height: 1.7; margin-bottom: 24px;">
+              把模糊的 Business Intent 變成可驗收的 Units of Work。
+            </p>
+
+            <h3 style="font-size: 22px; color: var(--color-accent); margin-bottom: 16px; font-weight: 700;">方式：Mob Elaboration（集體細化）</h3>
+
+            <div style="background: #f8f8f8; border-left: 4px solid var(--color-accent); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+              <p style="font-size: 17px; color: var(--text-main); line-height: 1.7; margin-bottom: 12px;">
+                <strong>產品負責人</strong>描述想法（Intent）<br>
+                <strong style="color: var(--color-accent);">AI 主動提問：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 20px; font-size: 16px; color: var(--text-sub); line-height: 1.8;">
+                <li style="position: relative; padding-left: 24px; margin-bottom: 6px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  使用者是誰？
+                </li>
+                <li style="position: relative; padding-left: 24px; margin-bottom: 6px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  成功指標是什麼？
+                </li>
+                <li style="position: relative; padding-left: 24px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">•</span>
+                  有哪些限制條件？
+                </li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-neutral); border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+              <p style="font-size: 16px; color: var(--text-main); line-height: 1.6; margin-bottom: 8px;">
+                <strong>輸出成果：</strong>
+              </p>
+              <ul style="list-style: none; padding-left: 0; font-size: 15px; color: var(--text-main); line-height: 1.7;">
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  明確化需求（User Stories、Constraints）
+                </li>
+                <li style="position: relative; padding-left: 20px; margin-bottom: 4px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  Units 清單（含 Definition of Done）
+                </li>
+                <li style="position: relative; padding-left: 20px;">
+                  <span style="position: absolute; left: 0; color: var(--color-accent);">✓</span>
+                  初步 Bolt 計畫與依賴關係
+                </li>
+              </ul>
+            </div>
+
+            <div style="text-align: right; margin-top: 16px;">
+              <span style="display: inline-block; background: var(--color-accent); color: white; padding: 8px 20px; border-radius: 20px; font-size: 15px; font-weight: 700;">
+                AI 角色：需求分析師
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual -->
+          <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+            <div style="position: relative; width: 420px; height: 420px;">
+
+              <!-- Circular Flow Diagram -->
+              <svg width="420" height="420" viewBox="0 0 420 420" style="position: absolute; top: 0; left: 0;">
+                <!-- Outer Circle -->
+                <circle cx="210" cy="210" r="190" fill="none" stroke="#E5E0BE" stroke-width="8" opacity="0.5"/>
+
+                <!-- Intent Circle (Top) -->
+                <circle cx="210" cy="60" r="40" fill="#0A2539" opacity="0.9"/>
+                <text x="210" y="68" text-anchor="middle" fill="white" font-size="16" font-weight="700">Intent</text>
+
+                <!-- Questions Circle (Right) -->
+                <circle cx="340" cy="210" r="45" fill="#4C827C" opacity="0.9"/>
+                <text x="340" y="210" text-anchor="middle" fill="white" font-size="14" font-weight="700">AI</text>
+                <text x="340" y="228" text-anchor="middle" fill="white" font-size="13">Questions</text>
+
+                <!-- Units Circle (Bottom) -->
+                <circle cx="210" cy="360" r="45" fill="#0A2539"/>
+                <text x="210" y="360" text-anchor="middle" fill="white" font-size="14" font-weight="700">Units of</text>
+                <text x="210" y="378" text-anchor="middle" fill="white" font-size="14" font-weight="700">Work</text>
+
+                <!-- Design Circle (Left) -->
+                <circle cx="80" cy="210" r="45" fill="#4C827C" opacity="0.9"/>
+                <text x="80" y="218" text-anchor="middle" fill="white" font-size="14" font-weight="700">Design</text>
+
+                <!-- Center AI Icon -->
+                <circle cx="210" cy="210" r="55" fill="#4C827C" opacity="0.2"/>
+                <circle cx="210" cy="210" r="45" fill="#4C827C"/>
+                <text x="210" y="220" text-anchor="middle" fill="white" font-size="32">🤖</text>
+
+                <!-- Arrow Flow -->
+                <defs>
+                  <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                    <polygon points="0 0, 10 3, 0 6" fill="#4C827C" />
+                  </marker>
+                </defs>
+
+                <!-- Arrows connecting circles (4-point flow) -->
+                <path d="M 230 85 Q 285 130 305 175" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+                <path d="M 320 250 Q 270 305 230 335" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+                <path d="M 190 335 Q 120 270 105 215" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+                <path d="M 100 175 Q 150 130 190 85" fill="none" stroke="#4C827C" stroke-width="3" marker-end="url(#arrowhead)" opacity="0.8"/>
+              </svg>
+
+              <!-- Labels around the circle -->
+              <div style="position: absolute; top: 120px; left: -10px; font-size: 14px; color: var(--text-sub); transform: rotate(-15deg); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                需求
+              </div>
+              <div style="position: absolute; top: 165px; right: -35px; font-size: 14px; color: var(--text-sub); transform: rotate(15deg); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                風險
+              </div>
+              <div style="position: absolute; bottom: 80px; right: 60px; font-size: 14px; color: var(--text-sub); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                Bolt
+              </div>
+              <div style="position: absolute; bottom: 80px; left: 60px; font-size: 14px; color: var(--text-sub); background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                設計
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Subtitle at top -->
+        <div style="position: absolute; top: 12px; left: 80px; right: 80px; text-align: center;">
+          <p style="font-size: 18px; color: var(--text-sub); font-weight: 600;">Mob Elaboration：讓想法變成明確的工作單元</p>
+        </div>
+      </div>
