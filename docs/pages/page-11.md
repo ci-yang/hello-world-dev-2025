@@ -1,6 +1,6 @@
 AI-DLC 第一階段：Inception（構思階段）
 
-副標題： Mob Elaboration：讓想法變成明確的工作單元
+副標題： Mob Elaboration：讓意圖變成明確的工作單元
 模板類型：Two-Column（左文右圖）
 背景： 白底＋上方米色橫條 #E5E0BE
 主色： 青綠 #4C827C
@@ -9,7 +9,7 @@ AI-DLC 第一階段：Inception（構思階段）
 
 主標題（深藍字）
 
-Inception：從想法到 Units of Work
+Inception：從意圖到 Units of Work
 
 目標：
 
@@ -17,7 +17,7 @@ Inception：從想法到 Units of Work
 
 方式：Mob Elaboration（集體細化）
 
-產品負責人描述想法（Intent）。
+產品負責人描述意圖（Intent）。
 AI 主動提問：
 使用者是誰？
 成功指標是什麼？
