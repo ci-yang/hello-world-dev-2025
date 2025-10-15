@@ -166,5 +166,35 @@
     "html": "slides/create-rd.html",
     "markdown": "docs/pages/create-rd.md",
     "title": "建立負責開發的同事"
+  },
+  {
+    "id": 29,
+    "html": "slides/team.html",
+    "markdown": "docs/pages/team.md",
+    "title": "小團隊下的 SDD AI Sprint"
+  },
+  {
+    "id": 30,
+    "html": "slides/team-sdd.html",
+    "markdown": "docs/pages/team-sdd.md",
+    "title": "AI 同事驅動的小團隊協作鏈"
+  },
+  {
+    "id": 31,
+    "html": "slides/time-savings.html",
+    "markdown": "",
+    "title": "SDD AI Sprint 節省 80% 時間"
+  },
+  {
+    "id": 32,
+    "html": "slides/time-savings-2.html",
+    "markdown": "",
+    "title": "SDD AI Sprint 節省 80% 時間（續）"
+  },
+  {
+    "id": 33,
+    "html": "slides/other-colleague.html",
+    "markdown": "docs/pages/other-colleague.md",
+    "title": "我還能請 AI 同事做些什麼？"
   }
 ]
