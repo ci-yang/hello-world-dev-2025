@@ -196,5 +196,17 @@
     "html": "slides/other-colleague.html",
     "markdown": "docs/pages/other-colleague.md",
     "title": "我還能請 AI 同事做些什麼？"
+  },
+  {
+    "id": 34,
+    "html": "slides/qr-codes.html",
+    "markdown": "",
+    "title": "QR Codes"
+  },
+  {
+    "id": 35,
+    "html": "slides/bybye.html",
+    "markdown": "docs/pages/bybye.md",
+    "title": "謝謝大家"
   }
 ]
