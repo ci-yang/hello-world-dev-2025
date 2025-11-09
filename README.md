@@ -22,8 +22,18 @@
    ```bash
    python3 -m http.server 8000
    ```
-2. 在瀏覽器開啟 `http://localhost:8000/presentation.html`。
+2. 在瀏覽器開啟投影片：
+   - **Reveal.js 版本**（推薦）：`http://localhost:8000/reveal-presentation.html`
+   - 原始版本：`http://localhost:8000/presentation.html`
 3. 利用鍵盤方向鍵或 UI 控制項切換投影片；URL `#slide-<id>` 會對應 manifest 中的連號。
+
+### Reveal.js 版本特色
+- 使用業界標準的 [Reveal.js](https://revealjs.com/) 框架
+- 內建進度條、幻燈片編號、鍵盤快捷鍵
+- 支持觸控手勢導航
+- 按 `k` 鍵進入/退出全屏模式
+- 保留所有原始自定義樣式和設計
+- 平滑的幻燈片過渡效果
 
 ## 自動化與協作建議
 - 使用 `python3 scripts/create_slide.py <slug> --title "<Title>"` 可同時建立 Markdown、HTML 範本並更新 manifest。
